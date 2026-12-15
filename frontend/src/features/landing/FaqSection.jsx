@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const FAQS = [
   {
@@ -23,7 +24,7 @@ export function FaqSection() {
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section className="w-full px-6 lg:px-12 py-20">
+    <section id="faqSection" className="w-full px-6 lg:px-12 py-20">
       <div className="max-w-3xl mx-auto flex flex-col gap-6">
         <div className="text-center">
           <span className="font-label-sm text-[11px] uppercase tracking-widest text-primary font-semibold block mb-2">
@@ -46,15 +47,29 @@ export function FaqSection() {
                   className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left font-headline-sm text-base font-semibold text-on-surface"
                 >
                   <span>{item.q}</span>
-                  <span className="material-symbols-outlined text-primary text-[20px] shrink-0">
-                    {isOpen ? 'expand_less' : 'expand_more'}
+                  <span
+                    className={`material-symbols-outlined text-primary text-[20px] shrink-0 transition-transform duration-300 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  >
+                    expand_more
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="px-6 pb-5 font-body-sm text-sm text-on-surface-variant leading-relaxed">
-                    {item.a}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-6 pb-5 font-body-sm text-sm text-on-surface-variant leading-relaxed">
+                        {item.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

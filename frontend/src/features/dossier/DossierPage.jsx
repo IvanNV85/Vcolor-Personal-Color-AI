@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MainLayout } from '../../components/layout';
-import { Toast } from '../../components/ui';
+import { Reveal, Toast } from '../../components/ui';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { STORAGE_KEYS } from '../../utils/storage';
 import { useAuth } from '../auth';
@@ -37,16 +37,24 @@ export function DossierPage() {
   return (
     <MainLayout mainClassName="pt-28 pb-space-xl px-margin-mobile md:px-margin">
       <div className="max-w-7xl mx-auto flex flex-col gap-8">
-        <ProfileSummary profile={profile} season={activeSeason} />
+        <Reveal y={16}>
+          <ProfileSummary profile={profile} season={activeSeason} />
+        </Reveal>
 
-        <BeautyCard season={activeSeason} profile={profile} onNotify={setToastMsg} />
+        <Reveal delay={0.05}>
+          <BeautyCard season={activeSeason} profile={profile} onNotify={setToastMsg} />
+        </Reveal>
 
-        <RecommendationList seasonId={activeSeason.id} limit={3} />
+        <Reveal delay={0.05}>
+          <RecommendationList seasonId={activeSeason.id} limit={3} />
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          <HistoryList history={history} onSelectHistory={handleSelectHistory} />
-          <SavedProducts products={savedProducts} onRemove={handleRemoveSaved} />
-        </div>
+        <Reveal delay={0.05}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <HistoryList history={history} onSelectHistory={handleSelectHistory} />
+            <SavedProducts products={savedProducts} onRemove={handleRemoveSaved} />
+          </div>
+        </Reveal>
       </div>
 
       <Toast
