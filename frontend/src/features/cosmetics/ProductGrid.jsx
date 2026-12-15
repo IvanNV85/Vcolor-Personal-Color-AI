@@ -1,3 +1,4 @@
+import { Reveal } from '../../components/ui';
 import { ProductCard } from './ProductCard';
 
 export function ProductGrid({ products, savedIds, onToggleSave, onSelectProduct }) {
@@ -17,14 +18,15 @@ export function ProductGrid({ products, savedIds, onToggleSave, onSelectProduct 
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
-      {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          isSaved={savedIds.includes(product.id)}
-          onToggleSave={onToggleSave}
-          onSelect={onSelectProduct}
-        />
+      {products.map((product, idx) => (
+        <Reveal key={product.id} delay={Math.min(idx * 0.05, 0.25)} y={20}>
+          <ProductCard
+            product={product}
+            isSaved={savedIds.includes(product.id)}
+            onToggleSave={onToggleSave}
+            onSelect={onSelectProduct}
+          />
+        </Reveal>
       ))}
     </div>
   );

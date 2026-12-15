@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../features/auth/AuthContext';
+import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Trang chủ & Khám phá', icon: 'home', protected: false },
@@ -11,14 +12,23 @@ const NAV_ITEMS = [
 
 export function Header() {
   const { isAuthenticated, user, profile, logout } = useAuth();
+  const { stopScroll, startScroll } = useSmoothScroll();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
     document.body.classList.toggle('drawer-open', drawerOpen);
-    return () => document.body.classList.remove('drawer-open');
-  }, [drawerOpen]);
+    if (drawerOpen) {
+      stopScroll();
+    } else {
+      startScroll();
+    }
+    return () => {
+      document.body.classList.remove('drawer-open');
+      startScroll();
+    };
+  }, [drawerOpen, stopScroll, startScroll]);
 
   const handleAuthAction = () => {
     if (isAuthenticated) {

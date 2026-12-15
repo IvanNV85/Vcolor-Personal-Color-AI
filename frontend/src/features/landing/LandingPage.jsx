@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MainLayout } from '../../components/layout';
-import { Toast } from '../../components/ui';
+import { Reveal, Toast } from '../../components/ui';
 import { PricingSection } from '../subscription';
 import { SurveyBanner } from '../survey';
 import { HeroSection } from './HeroSection';
@@ -16,13 +16,25 @@ export function LandingPage() {
   return (
     <MainLayout>
       <HeroSection onOpenQuiz={() => setQuizOpen(true)} />
-      <HowItWorks />
-      <DrapingShowcase />
-      <PricingSection
-        onSelectTier={(tier) => setToastMsg(`Đã kích hoạt gói ${tier.toUpperCase()} trên trình duyệt!`)}
-      />
-      <FaqSection />
-      <SurveyBanner onSubmitted={setToastMsg} />
+      <Reveal>
+        <HowItWorks />
+      </Reveal>
+      <Reveal delay={0.05}>
+        <DrapingShowcase />
+      </Reveal>
+      <Reveal delay={0.05}>
+        <PricingSection
+          onSelectTier={(tier) =>
+            setToastMsg(`Đã kích hoạt gói ${tier.toUpperCase()} trên trình duyệt!`)
+          }
+        />
+      </Reveal>
+      <Reveal delay={0.05}>
+        <FaqSection />
+      </Reveal>
+      <Reveal delay={0.05}>
+        <SurveyBanner onSubmitted={setToastMsg} />
+      </Reveal>
 
       <DiagnosticQuizModal isOpen={quizOpen} onClose={() => setQuizOpen(false)} />
       <Toast
