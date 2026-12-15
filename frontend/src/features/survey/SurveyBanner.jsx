@@ -20,7 +20,7 @@ export function SurveyBanner({ onSubmitted }) {
 
   if (sent) {
     return (
-      <section className="w-full px-6 lg:px-12 pb-16">
+      <section id="surveySection" className="w-full px-6 lg:px-12 pb-16">
         <div className="max-w-3xl mx-auto p-6 rounded-3xl bg-primary-fixed/30 border border-primary/30 text-center">
           <span className="material-symbols-outlined text-primary text-2xl mb-1">favorite</span>
           <p className="font-headline-sm text-lg text-on-surface font-semibold">
@@ -35,7 +35,7 @@ export function SurveyBanner({ onSubmitted }) {
   }
 
   return (
-    <section className="w-full px-6 lg:px-12 pb-16">
+    <section id="surveySection" className="w-full px-6 lg:px-12 pb-16">
       <form
         onSubmit={handleSubmit}
         className="max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl bg-surface-container-lowest border border-outline-variant/30 shadow-sm flex flex-col gap-4"
