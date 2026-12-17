@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { MainLayout } from '../../components/layout';
 import { Toast } from '../../components/ui';
 import { useAuth } from '../auth';
@@ -125,18 +126,33 @@ export function StudioPage() {
           )}
         </p>
 
-        {step === 'upload' && (
-          <>
-            <QuestionStep answers={answers} onChange={setAnswers} />
-            <SelfieUploader
-              onSelectImage={(dataUrl) => startScan(dataUrl, inferSeasonFromAnswers(answers))}
-              onSelectPreset={(model) => startScan(model.portraitUrl, model.id)}
-            />
-          </>
-        )}
+        <AnimatePresence mode="wait">
+          {step === 'upload' && (
+            <motion.div
+              key="upload"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25 }}
+              className="w-full flex flex-col gap-6"
+            >
+              <QuestionStep answers={answers} onChange={setAnswers} />
+              <SelfieUploader
+                onSelectImage={(dataUrl) => startScan(dataUrl, inferSeasonFromAnswers(answers))}
+                onSelectPreset={(model) => startScan(model.portraitUrl, model.id)}
+              />
+            </motion.div>
+          )}
 
-        {step === 'scanning' && (
-          <div className="w-full flex flex-col items-center gap-space-lg">
+          {step === 'scanning' && (
+            <motion.div
+              key="scanning"
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.25 }}
+              className="w-full flex flex-col items-center gap-space-lg"
+            >
             <div className="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl bg-surface-container-lowest border border-outline-variant/40 p-2">
               <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
                 <img
@@ -183,19 +199,27 @@ export function StudioPage() {
                 {currentStage.log}
               </p>
             </div>
-          </div>
-        )}
+            </motion.div>
+          )}
 
-        {step === 'result' && (
-          <div className="w-full flex flex-col gap-8">
-            <AnalysisResult
-              season={activeSeason}
-              portraitUrl={portraitUrl}
-              onReset={() => setStep('upload')}
-            />
-            <RecommendationList seasonId={activeSeason.id} limit={3} />
-          </div>
-        )}
+          {step === 'result' && (
+            <motion.div
+              key="result"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3 }}
+              className="w-full flex flex-col gap-8"
+            >
+              <AnalysisResult
+                season={activeSeason}
+                portraitUrl={portraitUrl}
+                onReset={() => setStep('upload')}
+              />
+              <RecommendationList seasonId={activeSeason.id} limit={3} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <Toast

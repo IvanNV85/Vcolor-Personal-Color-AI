@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Select } from '../../components/ui';
 
 const CATEGORIES = [
@@ -34,20 +35,30 @@ export function FilterBar({
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Category pills */}
         <div className="flex items-center gap-2 overflow-x-auto scroll-x-snap pb-1">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => onCategoryChange(cat.id)}
-              className={`px-4 py-2 rounded-full font-label-md text-xs whitespace-nowrap transition-all ${
-                category === cat.id
-                  ? 'bg-primary text-on-primary font-semibold shadow-xs'
-                  : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const active = category === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onCategoryChange(cat.id)}
+                className={`relative px-4 py-2 rounded-full font-label-md text-xs whitespace-nowrap transition-colors ${
+                  active
+                    ? 'text-on-primary font-semibold'
+                    : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="cosmeticCategoryPill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-primary shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Brand & Price custom dropdowns */}

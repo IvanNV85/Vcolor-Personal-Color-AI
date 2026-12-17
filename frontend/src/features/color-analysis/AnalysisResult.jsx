@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { SeasonBadge } from './SeasonBadge';
 
 export function AnalysisResult({ season, portraitUrl, onReset }) {
@@ -52,9 +53,12 @@ export function AnalysisResult({ season, portraitUrl, onReset }) {
             Bảng Màu Tôn Da Nhất
           </span>
           <div className="flex flex-wrap gap-2">
-            {season.bestColors.map((c) => (
-              <div
+            {season.bestColors.map((c, idx) => (
+              <motion.div
                 key={c.hex}
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.25, delay: idx * 0.06 }}
                 className="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/30"
               >
                 <span
@@ -62,7 +66,7 @@ export function AnalysisResult({ season, portraitUrl, onReset }) {
                   style={{ backgroundColor: c.hex }}
                 />
                 <span className="font-body-sm text-xs text-on-surface">{c.name}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
