@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useSubscription } from './useSubscription';
 
 export function PricingSection({ onSelectTier }) {
@@ -36,25 +37,39 @@ export function PricingSection({ onSelectTier }) {
           <button
             type="button"
             onClick={() => setBilling('monthly')}
-            className={`px-5 py-2 rounded-full font-label-md text-xs transition-all ${
+            className={`relative px-5 py-2 rounded-full font-label-md text-xs transition-colors ${
               billing === 'monthly'
-                ? 'bg-primary text-on-primary shadow-xs font-semibold'
+                ? 'text-on-primary font-semibold'
                 : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            Thanh toán tháng
+            {billing === 'monthly' && (
+              <motion.span
+                layoutId="pricingBillingPill"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                className="absolute inset-0 rounded-full bg-primary shadow-xs"
+              />
+            )}
+            <span className="relative z-10">Thanh toán tháng</span>
           </button>
           <button
             type="button"
             onClick={() => setBilling('yearly')}
-            className={`px-5 py-2 rounded-full font-label-md text-xs transition-all flex items-center gap-1.5 ${
+            className={`relative px-5 py-2 rounded-full font-label-md text-xs transition-colors flex items-center gap-1.5 ${
               billing === 'yearly'
-                ? 'bg-primary text-on-primary shadow-xs font-semibold'
+                ? 'text-on-primary font-semibold'
                 : 'text-on-surface-variant hover:text-on-surface'
             }`}
           >
-            <span>Thanh toán năm</span>
-            <span className="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[10px] font-bold">
+            {billing === 'yearly' && (
+              <motion.span
+                layoutId="pricingBillingPill"
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                className="absolute inset-0 rounded-full bg-primary shadow-xs"
+              />
+            )}
+            <span className="relative z-10">Thanh toán năm</span>
+            <span className="relative z-10 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-[10px] font-bold">
               -20%
             </span>
           </button>

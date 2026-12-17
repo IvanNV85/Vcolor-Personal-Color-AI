@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { SEASONS_DATA, SeasonBadge } from '../color-analysis';
 
 const SEASON_KEYS = Object.keys(SEASONS_DATA);
@@ -54,7 +55,15 @@ export function HowItWorks() {
         </div>
 
         {/* Selected Season Details Card */}
-        <div className="rounded-3xl bg-surface-container-lowest border border-outline-variant/30 shadow-lg p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeSeason.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="rounded-3xl bg-surface-container-lowest border border-outline-variant/30 shadow-lg p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          >
           <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-2">
               <SeasonBadge season={activeSeason} />
@@ -126,7 +135,8 @@ export function HowItWorks() {
               </Link>
             </div>
           </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
