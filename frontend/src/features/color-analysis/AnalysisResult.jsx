@@ -31,12 +31,14 @@ export function AnalysisResult({ season, portraitUrl, onReset }) {
             {season.description}
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-body-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-body-sm">
             <div className="p-3 rounded-xl bg-surface-container-low">
-              <span className="text-outline block mb-0.5">Độ sáng &amp; Sắc độ</span>
-              <strong className="text-on-surface">
-                {season.value} · {season.chroma}
-              </strong>
+              <span className="text-outline block mb-0.5">Skin Tone (Độ sáng)</span>
+              <strong className="text-on-surface">{season.value}</strong>
+            </div>
+            <div className="p-3 rounded-xl bg-surface-container-low">
+              <span className="text-outline block mb-0.5">Skin Undertone</span>
+              <strong className="text-on-surface">{season.temperature}</strong>
             </div>
             <div className="p-3 rounded-xl bg-surface-container-low">
               <span className="text-outline block mb-0.5">Trang sức &amp; Kim loại hợp</span>
@@ -118,6 +120,12 @@ export function AnalysisResult({ season, portraitUrl, onReset }) {
           </button>
         )}
       </div>
+
+      <p className="font-body-sm text-[11px] text-outline leading-relaxed">
+        Lưu ý: Kết quả phân tích mang tính tham khảo cho mỹ phẩm và phong cách cá nhân (chịu ảnh
+        hưởng bởi điều kiện ánh sáng ảnh gốc), không phải công cụ chẩn đoán y khoa. Ảnh chân dung đã
+        được xóa tự động sau khi hoàn tất phân tích.
+      </p>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { STORAGE_KEYS, readStorage, writeStorage } from '../../utils/storage';
 import { SEASONS_DATA } from './seasonsData';
 import { SelfieUploader } from './SelfieUploader';
 import { QuestionStep } from './QuestionStep';
+import { StudioGuideConsent } from './StudioGuideConsent';
 import { AnalysisResult } from './AnalysisResult';
 
 const SCAN_STAGES = [
@@ -53,11 +54,16 @@ export function StudioPage() {
   const [selectedSeasonId, setSelectedSeasonId] = useState('soft-autumn');
   const [stageIdx, setStageIdx] = useState(0);
   const [answers, setAnswers] = useState({ skin: 'warm', hair: 'soft-brown', eye: 'soft' });
+  const [hasConsent, setHasConsent] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
 
   const startScan = (imgUrl, seasonId) => {
+    if (!hasConsent) {
+      setToastMsg('Vui lòng tích đồng ý xử lý ảnh chân dung trước khi bắt đầu quét.');
+      return;
+    }
     if (!canAnalyze) {
-      setToastMsg(`Bạn đã dùng hết ${freeLimit} lượt quét miễn phí hôm nay. Nâng cấp Plus để quét không giới hạn!`);
+      setToastMsg(`Bạn đã dùng hết ${freeLimit} lượt quét miễn phí hôm nay. Chọn gói 49k/lượt hoặc Premium!`);
       return;
     }
     setPortraitUrl(imgUrl);
@@ -117,11 +123,10 @@ export function StudioPage() {
         </h1>
 
         <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">
-          Khu vực quét hình ảnh Skin Lens và chẩn đoán quang phổ 120 dải màu tự động dành cho khách
-          hàng.
-          {tier === 'free' && (
+          Khu vực quét hình ảnh Skin Lens và chẩn đoán dải màu tự động dành cho khách hàng.
+          {tier === 'freemium' && (
             <span className="block mt-1 font-label-sm text-xs text-primary font-semibold">
-              Gói Free: Còn {remaining}/{freeLimit} lượt quét hôm nay
+              Gói Freemium: Còn {remaining}/{freeLimit} lượt quét hôm nay
             </span>
           )}
         </p>
@@ -137,7 +142,12 @@ export function StudioPage() {
               className="w-full flex flex-col gap-6"
             >
               <QuestionStep answers={answers} onChange={setAnswers} />
+              <StudioGuideConsent hasConsent={hasConsent} onConsentChange={setHasConsent} />
               <SelfieUploader
+                disabled={!hasConsent}
+                onRequireConsent={() =>
+                  setToastMsg('Vui lòng tích ô đồng ý xử lý ảnh bên trên trước khi tải ảnh.')
+                }
                 onSelectImage={(dataUrl) => startScan(dataUrl, inferSeasonFromAnswers(answers))}
                 onSelectPreset={(model) => startScan(model.portraitUrl, model.id)}
               />
@@ -153,52 +163,52 @@ export function StudioPage() {
               transition={{ duration: 0.25 }}
               className="w-full flex flex-col items-center gap-space-lg"
             >
-            <div className="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl bg-surface-container-lowest border border-outline-variant/40 p-2">
-              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
-                <img
-                  src={portraitUrl}
-                  alt="Scanning Portrait"
-                  className="w-full h-full object-cover"
-                />
-                <div className="animate-scan-beam absolute left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-primary-container to-transparent z-20 pointer-events-none">
-                  <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-8 h-3 rounded-full bg-primary/40 blur-sm" />
-                </div>
-                <div className="absolute inset-8 border border-primary/40 rounded-2xl pointer-events-none z-10 flex flex-col justify-between p-2">
-                  <div className="flex justify-between">
-                    <span className="w-3 h-3 border-t-2 border-l-2 border-primary" />
-                    <span className="w-3 h-3 border-t-2 border-r-2 border-primary" />
+              <div className="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl bg-surface-container-lowest border border-outline-variant/40 p-2">
+                <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container">
+                  <img
+                    src={portraitUrl}
+                    alt="Scanning Portrait"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="animate-scan-beam absolute left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-primary-container to-transparent z-20 pointer-events-none">
+                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-8 h-3 rounded-full bg-primary/40 blur-sm" />
                   </div>
-                  <div className="flex justify-between">
-                    <span className="w-3 h-3 border-b-2 border-l-2 border-primary" />
-                    <span className="w-3 h-3 border-b-2 border-r-2 border-primary" />
+                  <div className="absolute inset-8 border border-primary/40 rounded-2xl pointer-events-none z-10 flex flex-col justify-between p-2">
+                    <div className="flex justify-between">
+                      <span className="w-3 h-3 border-t-2 border-l-2 border-primary" />
+                      <span className="w-3 h-3 border-t-2 border-r-2 border-primary" />
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="w-3 h-3 border-b-2 border-l-2 border-primary" />
+                      <span className="w-3 h-3 border-b-2 border-r-2 border-primary" />
+                    </div>
                   </div>
-                </div>
-                <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md shadow-xs flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-ping" />
-                  <span className="font-label-sm text-[11px] uppercase tracking-wider font-semibold text-on-surface">
-                    ĐANG QUÉT QUANG PHỔ
-                  </span>
+                  <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-md shadow-xs flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-primary animate-ping" />
+                    <span className="font-label-sm text-[11px] uppercase tracking-wider font-semibold text-on-surface">
+                      ĐANG QUÉT QUANG PHỔ
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="w-full max-w-lg p-space-md rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-md flex flex-col gap-space-xs text-left">
-              <div className="flex items-center justify-between">
-                <span className="font-headline-sm text-[16px] text-on-surface font-semibold">
-                  {currentStage.title}
-                </span>
-                <span className="font-label-md text-primary font-bold">{currentStage.pct}%</span>
+              <div className="w-full max-w-lg p-space-md rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-md flex flex-col gap-space-xs text-left">
+                <div className="flex items-center justify-between">
+                  <span className="font-headline-sm text-[16px] text-on-surface font-semibold">
+                    {currentStage.title}
+                  </span>
+                  <span className="font-label-md text-primary font-bold">{currentStage.pct}%</span>
+                </div>
+                <div className="w-full h-2 rounded-full bg-surface-container overflow-hidden my-1">
+                  <div
+                    className="h-full rounded-full bg-primary transition-all duration-300"
+                    style={{ width: `${currentStage.pct}%` }}
+                  />
+                </div>
+                <p className="font-body-sm text-[12px] text-on-surface-variant font-mono">
+                  {currentStage.log}
+                </p>
               </div>
-              <div className="w-full h-2 rounded-full bg-surface-container overflow-hidden my-1">
-                <div
-                  className="h-full rounded-full bg-primary transition-all duration-300"
-                  style={{ width: `${currentStage.pct}%` }}
-                />
-              </div>
-              <p className="font-body-sm text-[12px] text-on-surface-variant font-mono">
-                {currentStage.log}
-              </p>
-            </div>
             </motion.div>
           )}
 

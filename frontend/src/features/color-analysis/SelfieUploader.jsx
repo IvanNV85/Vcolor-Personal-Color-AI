@@ -1,11 +1,20 @@
 import { useRef, useState } from 'react';
 import { PRESET_MODELS } from './seasonsData';
 
-export function SelfieUploader({ onSelectImage, onSelectPreset }) {
+export function SelfieUploader({
+  onSelectImage,
+  onSelectPreset,
+  disabled = false,
+  onRequireConsent,
+}) {
   const fileInputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
 
   const handleFile = (file) => {
+    if (disabled) {
+      onRequireConsent?.();
+      return;
+    }
     if (!file || !file.type.startsWith('image/')) return;
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -14,14 +23,22 @@ export function SelfieUploader({ onSelectImage, onSelectPreset }) {
     reader.readAsDataURL(file);
   };
 
+  const openPicker = () => {
+    if (disabled) {
+      onRequireConsent?.();
+      return;
+    }
+    fileInputRef.current?.click();
+  };
+
   return (
     <div className="w-full flex flex-col gap-space-lg">
       {/* Dashed Dropzone Box */}
       <div
-        onClick={() => fileInputRef.current?.click()}
+        onClick={openPicker}
         onDragOver={(e) => {
           e.preventDefault();
-          setIsDragging(true);
+          if (!disabled) setIsDragging(true);
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={(e) => {
@@ -31,7 +48,11 @@ export function SelfieUploader({ onSelectImage, onSelectPreset }) {
           handleFile(file);
         }}
         className={`group relative p-space-xl md:p-12 rounded-3xl bg-surface-container-lowest border-2 border-dashed transition-all duration-300 flex flex-col items-center justify-center gap-space-md shadow-md cursor-pointer hover:shadow-xl ${
-          isDragging ? 'border-primary bg-primary-fixed/20' : 'border-outline-variant/60 hover:border-primary'
+          disabled
+            ? 'border-outline-variant/40 opacity-75'
+            : isDragging
+            ? 'border-primary bg-primary-fixed/20'
+            : 'border-outline-variant/60 hover:border-primary'
         }`}
       >
         <input
@@ -60,9 +81,9 @@ export function SelfieUploader({ onSelectImage, onSelectPreset }) {
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              fileInputRef.current?.click();
+              openPicker();
             }}
-            className="px-space-xl py-space-sm rounded-full bg-[#5C451D] text-white font-label-md text-label-md uppercase tracking-wider hover:bg-black transition-all shadow-md flex items-center gap-2"
+            className="px-space-xl py-space-sm rounded-full bg-primary text-on-primary font-label-md text-label-md uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-[18px]">upload_file</span>
             <span>CHỌN ẢNH TỪ MÁY</span>
@@ -72,7 +93,7 @@ export function SelfieUploader({ onSelectImage, onSelectPreset }) {
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              fileInputRef.current?.click();
+              openPicker();
             }}
             className="px-space-lg py-space-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors border border-outline-variant/30 flex items-center gap-1.5"
           >
@@ -103,7 +124,7 @@ export function SelfieUploader({ onSelectImage, onSelectPreset }) {
             <button
               key={model.id}
               type="button"
-              onClick={() => onSelectPreset?.(model)}
+              onClick={() => (disabled ? onRequireConsent?.() : onSelectPreset?.(model))}
               className={`group p-space-xs rounded-xl bg-surface-container-lowest ${
                 idx === 0 ? 'border-2 border-primary' : 'border border-outline-variant/30'
               } hover:border-primary hover:shadow-md transition-all flex flex-col items-center text-center cursor-pointer`}
