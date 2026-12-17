@@ -134,7 +134,7 @@ export function AuthPage() {
         data-enter
       >
         {/* Left Editorial Showcase Panel */}
-        <div className="lg:col-span-5 hidden lg:flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-[#F4EFE6] via-[#F7F3EC] to-[#EADFD0] border border-outline-variant/30 shadow-sm relative overflow-hidden">
+        <div className="lg:col-span-5 hidden lg:flex flex-col justify-between p-8 rounded-3xl bg-gradient-to-br from-surface-container-low via-surface to-primary-fixed/40 border border-outline-variant/30 shadow-sm relative overflow-hidden">
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-lowest/90 border border-outline-variant/30 mb-6">
               <span className="w-2 h-2 rounded-full bg-primary" />
@@ -340,7 +340,7 @@ export function AuthPage() {
                     <input
                       type="checkbox"
                       defaultChecked
-                      className="w-4 h-4 rounded border-outline-variant text-primary accent-[#775A19]"
+                      className="w-4 h-4 rounded border-outline-variant text-primary accent-primary"
                     />
                     <span className="font-body-sm text-[13px] text-on-surface-variant">
                       Ghi nhớ đăng nhập
@@ -489,7 +489,7 @@ export function AuthPage() {
                     type="checkbox"
                     checked={regAgreeTerms}
                     onChange={(e) => setRegAgreeTerms(e.target.checked)}
-                    className="w-4 h-4 mt-0.5 rounded border-outline-variant text-primary accent-[#775A19]"
+                    className="w-4 h-4 mt-0.5 rounded border-outline-variant text-primary accent-primary"
                   />
                   <span className="font-body-sm text-[12px] text-on-surface-variant leading-relaxed">
                     Tôi đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của V-color.

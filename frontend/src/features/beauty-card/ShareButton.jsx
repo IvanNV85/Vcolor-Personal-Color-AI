@@ -22,17 +22,21 @@ export function ShareButton({ season, userName, onShared }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Warm cream background
-    ctx.fillStyle = '#FBF9F5';
+    const isChristmas = document.documentElement.getAttribute('data-theme') === 'christmas';
+    const primaryColor = isChristmas ? '#8B1E2B' : '#775A19';
+    const borderColor = isChristmas ? '#A62C3B' : '#C5A059';
+
+    // Warm cream / winter cream background
+    ctx.fillStyle = isChristmas ? '#FBF7F2' : '#FBF9F5';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Subtle border
-    ctx.strokeStyle = '#C5A059';
+    ctx.strokeStyle = borderColor;
     ctx.lineWidth = 4;
     ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
 
     // Header
-    ctx.fillStyle = '#775A19';
+    ctx.fillStyle = primaryColor;
     ctx.font = 'bold 20px sans-serif';
     ctx.fillText('V-COLOR PERSONAL BEAUTY CARD', 56, 76);
 
@@ -40,7 +44,7 @@ export function ShareButton({ season, userName, onShared }) {
     ctx.font = 'bold 38px serif';
     ctx.fillText(userName || 'Nguyễn Thảo Linh', 56, 134);
 
-    ctx.fillStyle = '#775A19';
+    ctx.fillStyle = primaryColor;
     ctx.font = 'bold 26px sans-serif';
     ctx.fillText(season?.name || 'Thu Dịu Nhẹ (Soft Autumn)', 56, 180);
 
