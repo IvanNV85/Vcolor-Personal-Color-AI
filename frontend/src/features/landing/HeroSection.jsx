@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 export function HeroSection({ onOpenQuiz }) {
   const canvasRef = useRef(null);
@@ -80,23 +81,35 @@ export function HeroSection({ onOpenQuiz }) {
         className="absolute inset-0 w-full h-full pointer-events-none z-[2]"
       />
 
-      <div
-        className="max-w-4xl mx-auto w-full flex flex-col items-center text-center relative z-10"
-        data-enter
-      >
-        <h1 className="font-display-lg text-display-lg-mobile sm:text-5xl lg:text-[62px] text-on-surface tracking-tight leading-[1.1] mb-space-md">
+      <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center relative z-10">
+        <motion.h1
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display-lg text-display-lg-mobile sm:text-5xl lg:text-[62px] text-on-surface tracking-tight leading-[1.1] mb-space-md"
+        >
           Đánh Thức <span className="italic font-normal text-primary">Vẻ Đẹp Độc Bản</span>{' '}
           <br className="hidden sm:inline" />
           Qua Bảng Màu Cá Nhân
-        </h1>
+        </motion.h1>
 
-        <p className="font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl mb-space-xl leading-relaxed text-balance">
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl mb-space-xl leading-relaxed text-balance"
+        >
           Công nghệ AI phân tích sắc tố da (Undertone) và độ tương phản tự nhiên,
           <br className="hidden md:inline" /> giúp bạn chọn đúng bảng màu chuẩn gu cùng mỹ phẩm phù
           hợp nhất.
-        </p>
+        </motion.p>
 
-        <div className="flex flex-wrap items-center justify-center gap-space-sm w-full sm:w-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center justify-center gap-space-sm w-full sm:w-auto"
+        >
           <button
             type="button"
             onClick={onOpenQuiz}
@@ -118,7 +131,7 @@ export function HeroSection({ onOpenQuiz }) {
             <span className="material-symbols-outlined text-[18px]">camera_front</span>
             <span>Quét Ảnh Studio AI</span>
           </Link>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

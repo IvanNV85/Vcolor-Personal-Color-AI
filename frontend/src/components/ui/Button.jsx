@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 export function Button({
   children,
   variant = 'primary',
@@ -7,7 +9,7 @@ export function Button({
   ...props
 }) {
   const base =
-    'taste-btn inline-flex items-center justify-center gap-2 rounded-full font-label-md transition-all duration-300 disabled:opacity-50 disabled:pointer-events-none';
+    'inline-flex items-center justify-center gap-2 rounded-full font-label-md transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none';
 
   const variants = {
     primary: 'bg-primary text-on-primary shadow-sm hover:bg-primary/90',
@@ -27,12 +29,15 @@ export function Button({
   };
 
   return (
-    <button
+    <motion.button
       type={type}
+      whileHover={{ y: -1 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
       className={`${base} ${variants[variant] || variants.primary} ${sizes[size] || sizes.md} ${className}`}
       {...props}
     >
       {children}
-    </button>
+    </motion.button>
   );
 }

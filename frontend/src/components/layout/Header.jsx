@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '../../features/auth/AuthContext';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 
@@ -64,26 +65,41 @@ export function Header() {
 
           {/* Desktop Pill Navigation Menu */}
           <nav className="hidden xl:flex items-center gap-space-xs p-space-xs bg-surface-container-low/90 backdrop-blur-md rounded-full border border-outline-variant/30">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                title={item.protected && !isAuthenticated ? 'Vui lòng đăng nhập để truy cập' : undefined}
-                className={({ isActive }) =>
-                  isActive
-                    ? 'px-space-md py-1.5 rounded-full font-label-md text-label-md bg-secondary-container text-on-secondary-container font-semibold shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)] transition-all duration-300'
-                    : 'px-space-md py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all duration-300'
-                }
-              >
-                {item.label}
-                {item.protected && !isAuthenticated && (
-                  <span className="material-symbols-outlined text-[14px] ml-1 opacity-65 align-middle">
-                    lock
-                  </span>
-                )}
-              </NavLink>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.to === '/'
+                  ? location.pathname === '/'
+                  : location.pathname.startsWith(item.to);
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  title={
+                    item.protected && !isAuthenticated ? 'Vui lòng đăng nhập để truy cập' : undefined
+                  }
+                  className={`relative px-space-md py-1.5 rounded-full font-label-md text-label-md transition-colors duration-200 ${
+                    isActive
+                      ? 'text-on-secondary-container font-semibold'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="headerActivePill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-secondary-container shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)] -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                  {item.protected && !isAuthenticated && (
+                    <span className="relative z-10 material-symbols-outlined text-[14px] ml-1 opacity-65 align-middle">
+                      lock
+                    </span>
+                  )}
+                </NavLink>
+              );
+            })}
           </nav>
 
           {/* Actions & Status Profile */}
@@ -151,19 +167,25 @@ export function Header() {
       </header>
 
       {/* Mobile Navigation Drawer */}
-      {drawerOpen && (
-        <div
-          className="fixed inset-0 z-[90] bg-on-surface/50 backdrop-blur-sm xl:hidden"
-          onClick={() => setDrawerOpen(false)}
-        />
-      )}
-      <aside
-        id="mobileNavDrawer"
-        aria-hidden={!drawerOpen}
-        className={`fixed top-0 right-0 bottom-0 z-[95] w-[300px] max-w-[85vw] bg-surface-container-lowest shadow-2xl border-l border-outline-variant/30 flex flex-col transition-transform duration-300 ease-out xl:hidden ${
-          drawerOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
+      <AnimatePresence>
+        {drawerOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-[90] bg-on-surface/50 backdrop-blur-sm xl:hidden"
+              onClick={() => setDrawerOpen(false)}
+            />
+            <motion.aside
+              id="mobileNavDrawer"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed top-0 right-0 bottom-0 z-[95] w-[300px] max-w-[85vw] bg-surface-container-lowest shadow-2xl border-l border-outline-variant/30 flex flex-col xl:hidden"
+            >
         <div className="h-20 px-5 flex items-center justify-between border-b border-outline-variant/20">
           <div className="flex items-center gap-2.5">
             <img src="/assets/icons/vcolor-logo.svg" alt="V-color" className="h-7 w-auto" />
@@ -237,7 +259,10 @@ export function Header() {
             </Link>
           )}
         </div>
-      </aside>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }

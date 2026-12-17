@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { SeasonBadge } from '../color-analysis';
 import { ShareButton } from './ShareButton';
 
@@ -5,7 +6,11 @@ export function BeautyCard({ season, profile, onNotify }) {
   if (!season) return null;
 
   return (
-    <div className="w-full rounded-3xl bg-gradient-to-br from-[#FBF9F5] via-[#F5F0E6] to-[#EDE2D0] border border-primary/30 shadow-lg p-6 sm:p-8 flex flex-col gap-6">
+    <motion.div
+      whileHover={{ y: -3 }}
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full rounded-3xl bg-gradient-to-br from-[#FBF9F5] via-[#F5F0E6] to-[#EDE2D0] border border-primary/30 shadow-lg hover:shadow-xl p-6 sm:p-8 flex flex-col gap-6 transition-shadow"
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant/30 pb-5">
         <div className="flex items-center gap-4">
           <img
@@ -74,6 +79,6 @@ export function BeautyCard({ season, profile, onNotify }) {
           </span>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { BuyButton } from '../affiliate';
 import { ShadeSwatch } from '../recommendation';
 
@@ -17,8 +18,9 @@ export function ProductCard({ product, isSaved, onToggleSave, onSelect }) {
           <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-sm text-[11px] font-bold text-primary shadow-xs">
             Khớp {product.matchRate}%
           </span>
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.85 }}
             aria-label={isSaved ? 'Bỏ lưu sản phẩm' : 'Lưu sản phẩm'}
             onClick={(e) => {
               e.stopPropagation();
@@ -36,7 +38,7 @@ export function ProductCard({ product, isSaved, onToggleSave, onSelect }) {
             >
               bookmark
             </span>
-          </button>
+          </motion.button>
         </div>
 
         <div className="p-5 flex flex-col gap-2.5">

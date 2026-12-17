@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Reveal } from '../../components/ui';
 import { ProductCard } from './ProductCard';
 
@@ -19,14 +20,20 @@ export function ProductGrid({ products, savedIds, onToggleSave, onSelectProduct 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
       {products.map((product, idx) => (
-        <Reveal key={product.id} delay={Math.min(idx * 0.05, 0.25)} y={20}>
-          <ProductCard
-            product={product}
-            isSaved={savedIds.includes(product.id)}
-            onToggleSave={onToggleSave}
-            onSelect={onSelectProduct}
-          />
-        </Reveal>
+        <motion.div
+          key={product.id}
+          layout
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Reveal delay={Math.min(idx * 0.04, 0.2)} y={18}>
+            <ProductCard
+              product={product}
+              isSaved={savedIds.includes(product.id)}
+              onToggleSave={onToggleSave}
+              onSelect={onSelectProduct}
+            />
+          </Reveal>
+        </motion.div>
       ))}
     </div>
   );
