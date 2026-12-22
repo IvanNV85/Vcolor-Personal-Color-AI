@@ -1,0 +1,169 @@
+import { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { MainLayout } from '../../../components/layout';
+import { useAuth } from '../context/AuthContext';
+import { AuthShowcase } from '../components/AuthShowcase';
+import { LoginForm } from '../components/LoginForm';
+import { RegisterForm } from '../components/RegisterForm';
+import { SocialAuth } from '../components/SocialAuth';
+
+export function AuthPage() {
+  const { user, isAuthenticated, login, register, socialLogin, logout } = useAuth();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
+  const initialMode = searchParams.get('mode') === 'register' ? 'register' : 'login';
+  const cleanRedirect = (searchParams.get('redirect') || '').replace('.html', '');
+  const safeRedirect = ['dossier', 'cosmetics', 'studio'].includes(cleanRedirect)
+    ? `/${cleanRedirect}`
+    : null;
+
+  const [mode, setMode] = useState(initialMode);
+  const [isLoading, setIsLoading] = useState(false);
+  const [feedback, setFeedback] = useState(() => {
+    if (!safeRedirect) return null;
+    const labels = {
+      '/dossier': 'Hồ sơ Sắc diện',
+      '/cosmetics': 'Trợ lý Mỹ phẩm',
+      '/studio': 'Studio AI',
+    };
+    return { type: 'info', message: `Vui lòng đăng nhập hoặc đăng ký để xem ${labels[safeRedirect]}.` };
+  });
+
+  const switchMode = (nextMode) => {
+    setMode(nextMode);
+    setFeedback(null);
+  };
+
+  const handleLogin = (payload) => {
+    setIsLoading(true);
+    setTimeout(() => {
+      const res = login(payload);
+      setIsLoading(false);
+      if (!res.ok) {
+        setFeedback({ type: 'error', message: res.error });
+        return;
+      }
+      setFeedback({ type: 'success', message: `Chào mừng ${res.user.name}, đang chuyển trang...` });
+      setTimeout(() => navigate(safeRedirect || '/dossier'), 450);
+    }, 350);
+  };
+
+  const handleRegister = (payload) => {
+    setIsLoading(true);
+    setTimeout(() => {
+      const res = register(payload);
+      setIsLoading(false);
+      if (!res.ok) {
+        setFeedback({ type: 'error', message: res.error });
+        return;
+      }
+      setFeedback({ type: 'success', message: `Tạo tài khoản thành công cho ${res.user.name}!` });
+      setTimeout(() => navigate(safeRedirect || '/studio'), 450);
+    }, 350);
+  };
+
+  const handleSocial = (provider) => {
+    setIsLoading(true);
+    socialLogin(provider);
+    setFeedback({ type: 'success', message: `Đăng nhập nhanh qua ${provider} thành công!` });
+    setTimeout(() => {
+      setIsLoading(false);
+      navigate(safeRedirect || '/dossier');
+    }, 450);
+  };
+
+  const feedbackStyle =
+    feedback?.type === 'error'
+      ? 'bg-error-container text-on-error-container border-error/30'
+      : feedback?.type === 'success'
+      ? 'bg-primary-fixed/60 text-on-primary-fixed border-primary/40'
+      : 'bg-surface-container text-on-surface border-outline-variant/40';
+
+  return (
+    <MainLayout mainClassName="flex items-center justify-center relative py-6 px-margin-mobile md:px-margin">
+      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <AuthShowcase />
+
+        <div className="lg:col-span-7 bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-xl p-5 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/30 mb-5" role="tablist">
+              {[
+                { id: 'login', label: 'Đăng Nhập' },
+                { id: 'register', label: 'Đăng Ký Tài Khoản' },
+              ].map((tab) => {
+                const active = mode === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => switchMode(tab.id)}
+                    className={`relative flex-1 py-2 rounded-full font-label-md text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
+                      active ? 'text-on-primary' : 'text-on-surface-variant hover:text-on-surface'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="authModePill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-primary shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {feedback && (
+              <div className={`flex mb-4 p-3 px-4 rounded-2xl border text-xs font-body-sm items-center gap-2 ${feedbackStyle}`} role="alert">
+                <span className="material-symbols-outlined text-[18px] shrink-0">
+                  {feedback.type === 'error' ? 'error' : feedback.type === 'success' ? 'check_circle' : 'info'}
+                </span>
+                <span className="flex-1">{feedback.message}</span>
+              </div>
+            )}
+
+            <AnimatePresence mode="wait">
+              {mode === 'login' ? (
+                <motion.div key="login" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
+                  <LoginForm onSubmit={handleLogin} onFeedback={setFeedback} isLoading={isLoading} />
+                </motion.div>
+              ) : (
+                <motion.div key="register" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
+                  <RegisterForm onSubmit={handleRegister} isLoading={isLoading} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <SocialAuth onSocialLogin={handleSocial} disabled={isLoading} />
+          </div>
+
+          {isAuthenticated && (
+            <div className="flex mt-4 p-3 rounded-2xl bg-primary-fixed/40 border border-primary/30 items-center justify-between gap-3">
+              <span className="font-body-sm text-xs text-on-surface font-medium truncate">
+                Đang đăng nhập: {user?.name || user?.email}
+              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <Link to="/dossier" className="font-label-sm text-[11px] text-primary font-bold underline">Vào Hồ sơ</Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout();
+                    setFeedback({ type: 'info', message: 'Bạn đã đăng xuất khỏi tài khoản V-color.' });
+                  }}
+                  className="px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface text-[11px] font-semibold border border-outline-variant/30"
+                >
+                  Đăng xuất
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </MainLayout>
+  );
+}
