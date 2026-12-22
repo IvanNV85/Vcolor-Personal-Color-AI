@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { STORAGE_KEYS, writeStorage, readStorage } from '../../utils/storage';
+import { STORAGE_KEYS, writeStorage, readStorage } from '../../../utils/storage';
 
 export function SurveyBanner({ onSubmitted }) {
   const [rating, setRating] = useState(0);

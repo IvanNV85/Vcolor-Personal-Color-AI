@@ -1,4 +1,4 @@
-export { ProfileSummary } from './ProfileSummary';
-export { HistoryList } from './HistoryList';
-export { SavedProducts } from './SavedProducts';
-export { DossierPage } from './DossierPage';
+export { ProfileSummary } from './components/ProfileSummary';
+export { HistoryList } from './components/HistoryList';
+export { SavedProducts } from './components/SavedProducts';
+export { DossierPage } from './pages/DossierPage';

@@ -1,7 +1,7 @@
-export { SEASONS_DATA, PRESET_MODELS } from './seasonsData';
-export { SeasonBadge } from './SeasonBadge';
-export { SelfieUploader } from './SelfieUploader';
-export { QuestionStep } from './QuestionStep';
-export { StudioGuideConsent } from './StudioGuideConsent';
-export { AnalysisResult } from './AnalysisResult';
-export { StudioPage } from './StudioPage';
+export { SEASONS_DATA, PRESET_MODELS } from './data/seasonsData';
+export { SeasonBadge } from './components/SeasonBadge';
+export { SelfieUploader } from './components/SelfieUploader';
+export { QuestionStep } from './components/QuestionStep';
+export { StudioGuideConsent } from './components/StudioGuideConsent';
+export { AnalysisResult } from './components/AnalysisResult';
+export { StudioPage } from './pages/StudioPage';

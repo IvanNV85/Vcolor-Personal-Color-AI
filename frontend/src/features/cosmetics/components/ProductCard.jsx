@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { BuyButton } from '../affiliate';
-import { ShadeSwatch } from '../recommendation';
+import { BuyButton } from '../../affiliate';
+import { ShadeSwatch } from '../../recommendation';
 
 export function ProductCard({ product, isSaved, onToggleSave, onSelect }) {
   return (

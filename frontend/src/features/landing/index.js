@@ -1,6 +1,6 @@
-export { HeroSection } from './HeroSection';
-export { HowItWorks } from './HowItWorks';
-export { DrapingShowcase } from './DrapingShowcase';
-export { FaqSection } from './FaqSection';
-export { DiagnosticQuizModal } from './DiagnosticQuizModal';
-export { LandingPage } from './LandingPage';
+export { HeroSection } from './components/HeroSection';
+export { HowItWorks } from './components/HowItWorks';
+export { DrapingShowcase } from './components/DrapingShowcase';
+export { FaqSection } from './components/FaqSection';
+export { DiagnosticQuizModal } from './components/DiagnosticQuizModal';
+export { LandingPage } from './pages/LandingPage';

@@ -1,4 +1,4 @@
-import { useTrackClick } from './useTrackClick';
+import { useTrackClick } from '../hooks/useTrackClick';
 
 const PLATFORM_META = {
   shopee: { label: 'Mua trên Shopee', icon: 'shopping_bag' },

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useSubscription } from './useSubscription';
-import { PRICING_TIERS } from './pricingData';
+import { useSubscription } from '../hooks/useSubscription';
+import { PRICING_TIERS } from '../data/pricingData';
 
 export function PricingSection({ onSelectTier }) {
   const [billing, setBilling] = useState('monthly'); // 'monthly' | 'annual'

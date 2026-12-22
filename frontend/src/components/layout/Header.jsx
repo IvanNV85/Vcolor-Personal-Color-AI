@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useAuth } from '../../features/auth/AuthContext';
+import { useAuth } from '../../features/auth';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
 import { useHomepageTheme } from '../../hooks/useHomepageTheme';
 import { UserMenu } from './UserMenu';

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { SeasonBadge } from '../color-analysis';
+import { SeasonBadge } from '../../color-analysis';
 
 export function ProfileSummary({ profile, season }) {
   return (

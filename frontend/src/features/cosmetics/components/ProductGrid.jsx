@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Reveal } from '../../components/ui';
+import { Reveal } from '../../../components/ui';
 import { ProductCard } from './ProductCard';
 
 export function ProductGrid({ products, savedIds, onToggleSave, onSelectProduct }) {

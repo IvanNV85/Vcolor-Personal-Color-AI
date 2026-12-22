@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { COSMETICS_CATALOG } from '../cosmetics/cosmeticsData';
-import { BuyButton } from '../affiliate';
-import { useSubscription } from '../subscription';
+import { COSMETICS_CATALOG } from '../../cosmetics';
+import { BuyButton } from '../../affiliate';
+import { useSubscription } from '../../subscription';
 import { ShadeSwatch } from './ShadeSwatch';
 import { WhyThisFits } from './WhyThisFits';
 

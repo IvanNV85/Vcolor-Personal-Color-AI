@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { SEASONS_DATA, SeasonBadge } from '../color-analysis';
+import { SEASONS_DATA, SeasonBadge } from '../../color-analysis';
 
 const SEASON_KEYS = Object.keys(SEASONS_DATA);
 

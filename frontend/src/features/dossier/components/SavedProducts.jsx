@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BuyButton } from '../affiliate';
+import { BuyButton } from '../../affiliate';
 
 export function SavedProducts({ products = [], onRemove }) {
   return (

@@ -1,16 +1,16 @@
 import { useState } from 'react';
-import { MainLayout } from '../../components/layout';
-import { Reveal, Toast } from '../../components/ui';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
-import { STORAGE_KEYS } from '../../utils/storage';
-import { useAuth } from '../auth';
-import { SEASONS_DATA } from '../color-analysis';
-import { BeautyCard } from '../beauty-card';
-import { RecommendationList } from '../recommendation';
-import { useSubscription } from '../subscription';
-import { ProfileSummary } from './ProfileSummary';
-import { HistoryList } from './HistoryList';
-import { SavedProducts } from './SavedProducts';
+import { MainLayout } from '../../../components/layout';
+import { Reveal, Toast } from '../../../components/ui';
+import { useLocalStorage } from '../../../hooks/useLocalStorage';
+import { STORAGE_KEYS } from '../../../utils/storage';
+import { useAuth } from '../../auth';
+import { SEASONS_DATA } from '../../color-analysis';
+import { BeautyCard } from '../../beauty-card';
+import { RecommendationList } from '../../recommendation';
+import { useSubscription } from '../../subscription';
+import { ProfileSummary } from '../components/ProfileSummary';
+import { HistoryList } from '../components/HistoryList';
+import { SavedProducts } from '../components/SavedProducts';
 
 export function DossierPage() {
   const { profile, updateProfile } = useAuth();

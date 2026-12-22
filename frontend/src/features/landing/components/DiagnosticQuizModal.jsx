@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Modal } from '../../components/ui';
-import { SEASONS_DATA, SeasonBadge } from '../color-analysis';
+import { Modal } from '../../../components/ui';
+import { SEASONS_DATA, SeasonBadge } from '../../color-analysis';
 
 const QUIZ_STEPS = [
   {

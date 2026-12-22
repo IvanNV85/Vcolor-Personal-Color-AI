@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import { STORAGE_KEYS } from '../../utils/storage';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { STORAGE_KEYS } from '../../../utils/storage';
+import { useLocalStorage } from '../../../hooks/useLocalStorage';
 
 const FREEMIUM_DAILY_LIMIT = 3;
 const getTodayKey = () => new Date().toISOString().slice(0, 10);

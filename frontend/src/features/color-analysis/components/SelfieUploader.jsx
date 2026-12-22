@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { PRESET_MODELS } from './seasonsData';
+import { PRESET_MODELS } from '../data/seasonsData';
 
 export function SelfieUploader({
   onSelectImage,

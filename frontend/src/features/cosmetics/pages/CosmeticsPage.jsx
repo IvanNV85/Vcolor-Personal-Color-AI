@@ -1,15 +1,15 @@
 import { useState, useMemo } from 'react';
-import { MainLayout } from '../../components/layout';
-import { Modal, Toast } from '../../components/ui';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
-import { STORAGE_KEYS } from '../../utils/storage';
-import { useAuth } from '../auth';
-import { SeasonBadge, SEASONS_DATA } from '../color-analysis';
-import { WhyThisFits, ShadeSwatch } from '../recommendation';
-import { BuyButton } from '../affiliate';
-import { COSMETICS_CATALOG } from './cosmeticsData';
-import { FilterBar } from './FilterBar';
-import { ProductGrid } from './ProductGrid';
+import { MainLayout } from '../../../components/layout';
+import { Modal, Toast } from '../../../components/ui';
+import { useLocalStorage } from '../../../hooks/useLocalStorage';
+import { STORAGE_KEYS } from '../../../utils/storage';
+import { useAuth } from '../../auth';
+import { SeasonBadge, SEASONS_DATA } from '../../color-analysis';
+import { WhyThisFits, ShadeSwatch } from '../../recommendation';
+import { BuyButton } from '../../affiliate';
+import { COSMETICS_CATALOG } from '../data/cosmeticsData';
+import { FilterBar } from '../components/FilterBar';
+import { ProductGrid } from '../components/ProductGrid';
 
 export function CosmeticsPage() {
   const { profile } = useAuth();

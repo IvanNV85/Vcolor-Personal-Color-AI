@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { STORAGE_KEYS, readStorage, writeStorage } from '../../utils/storage';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { STORAGE_KEYS, readStorage, writeStorage } from '../../../utils/storage';
+import { useLocalStorage } from '../../../hooks/useLocalStorage';
 
 export function useTrackClick() {
   const [clicks, setClicks] = useLocalStorage(STORAGE_KEYS.AFFILIATE_CLICKS, {});

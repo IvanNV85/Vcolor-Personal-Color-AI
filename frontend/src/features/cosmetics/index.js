@@ -1,5 +1,5 @@
-export { COSMETICS_CATALOG } from './cosmeticsData';
-export { FilterBar } from './FilterBar';
-export { ProductCard } from './ProductCard';
-export { ProductGrid } from './ProductGrid';
-export { CosmeticsPage } from './CosmeticsPage';
+export { COSMETICS_CATALOG } from './data/cosmeticsData';
+export { FilterBar } from './components/FilterBar';
+export { ProductCard } from './components/ProductCard';
+export { ProductGrid } from './components/ProductGrid';
+export { CosmeticsPage } from './pages/CosmeticsPage';

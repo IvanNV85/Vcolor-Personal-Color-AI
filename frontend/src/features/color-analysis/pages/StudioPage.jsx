@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MainLayout } from '../../components/layout';
-import { Toast } from '../../components/ui';
-import { useAuth } from '../auth';
-import { useSubscription } from '../subscription';
-import { RecommendationList } from '../recommendation';
-import { STORAGE_KEYS, readStorage, writeStorage } from '../../utils/storage';
-import { SEASONS_DATA } from './seasonsData';
-import { SelfieUploader } from './SelfieUploader';
-import { QuestionStep } from './QuestionStep';
-import { StudioGuideConsent } from './StudioGuideConsent';
-import { AnalysisResult } from './AnalysisResult';
+import { MainLayout } from '../../../components/layout';
+import { Toast } from '../../../components/ui';
+import { useAuth } from '../../auth';
+import { useSubscription } from '../../subscription';
+import { RecommendationList } from '../../recommendation';
+import { STORAGE_KEYS, readStorage, writeStorage } from '../../../utils/storage';
+import { SEASONS_DATA } from '../data/seasonsData';
+import { SelfieUploader } from '../components/SelfieUploader';
+import { QuestionStep } from '../components/QuestionStep';
+import { StudioGuideConsent } from '../components/StudioGuideConsent';
+import { AnalysisResult } from '../components/AnalysisResult';
 
 const SCAN_STAGES = [
   {

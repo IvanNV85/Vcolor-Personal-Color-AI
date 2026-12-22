@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useHomepageTheme } from '../../hooks/useHomepageTheme';
+import { useHomepageTheme } from '../../../hooks/useHomepageTheme';
 
 export function HeroSection({ onOpenQuiz }) {
   const canvasRef = useRef(null);
@@ -94,18 +94,6 @@ export function HeroSection({ onOpenQuiz }) {
       />
 
       <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center relative z-10">
-        {isChristmas && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-lowest/90 border border-[#8B1E2B]/25 text-[#8B1E2B] text-xs font-semibold mb-5 shadow-2xs"
-          >
-            <span className="material-symbols-outlined text-[15px]">ac_unit</span>
-            <span>Holiday Edition · Gợi ý sắc son mùa lễ hội</span>
-          </motion.div>
-        )}
-
         <motion.h1
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}

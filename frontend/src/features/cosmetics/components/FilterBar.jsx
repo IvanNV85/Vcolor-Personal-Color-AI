@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Select } from '../../components/ui';
+import { Select } from '../../../components/ui';
 
 const CATEGORIES = [
   { id: 'all', label: 'Tất cả (Son trước)' },

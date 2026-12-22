@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { SeasonBadge } from '../color-analysis';
+import { SeasonBadge } from '../../color-analysis';
 import { ShareButton } from './ShareButton';
 
 export function BeautyCard({ season, profile, onNotify }) {
