@@ -108,9 +108,9 @@ export function Header() {
               onClick={toggleTheme}
               aria-pressed={isChristmas}
               title={isChristmas ? 'Chuyển về giao diện mặc định' : 'Bật giao diện Giáng Sinh'}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full border font-sans text-xs font-medium transition-all duration-300 ${
+              className={`h-9 inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 rounded-full border font-sans text-xs font-semibold transition-all duration-300 ${
                 isChristmas
-                  ? 'bg-primary/10 border-primary/35 text-primary font-semibold shadow-2xs'
+                  ? 'bg-primary/10 border-primary/35 text-primary shadow-2xs'
                   : 'bg-surface-container-low border-outline-variant/40 text-on-surface-variant hover:border-primary/40 hover:text-primary'
               }`}
             >
@@ -127,7 +127,7 @@ export function Header() {
             ) : (
               <Link
                 to="/auth"
-                className="taste-btn inline-flex items-center justify-center gap-space-xs px-space-md py-2 rounded-full bg-primary-container text-on-primary-container font-label-md text-[12px] tracking-wider uppercase shadow-xs hover:bg-primary hover:text-on-primary transition-all duration-300"
+                className="taste-btn h-9 inline-flex items-center justify-center gap-1.5 px-4 rounded-full border border-transparent bg-primary-container text-on-primary-container font-sans text-xs font-semibold shadow-xs hover:bg-primary hover:text-on-primary transition-all duration-300"
               >
                 <span className="material-symbols-outlined text-[16px]">login</span>
                 <span>Đăng nhập</span>
