@@ -1,122 +1,57 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { Header, Footer, SmoothScrollProvider } from './components/layout';
+import { PageTransition } from './components/ui';
+import { AuthProvider, ProtectedRoute, AuthPage } from './features/auth';
+import { LandingPage } from './features/landing';
+import { StudioPage } from './features/color-analysis';
+import { DossierPage } from './features/dossier';
+import { CosmeticsPage } from './features/cosmetics';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function AppRoutes() {
+  const location = useLocation();
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <Routes location={location}>
+      <Route path="/" element={<PageTransition key="/"><LandingPage /></PageTransition>} />
+      <Route path="/studio" element={<PageTransition key="/studio"><StudioPage /></PageTransition>} />
+      <Route path="/auth" element={<PageTransition key="/auth"><AuthPage /></PageTransition>} />
+      <Route
+        path="/dossier"
+        element={
+          <ProtectedRoute>
+            <PageTransition key="/dossier"><DossierPage /></PageTransition>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/cosmetics"
+        element={
+          <ProtectedRoute>
+            <PageTransition key="/cosmetics"><CosmeticsPage /></PageTransition>
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <BrowserRouter>
+          <SmoothScrollProvider>
+            <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+              <Header />
+              <main className="w-full flex-1 bg-surface overflow-x-hidden">
+                <AppRoutes />
+              </main>
+              <Footer />
+            </div>
+          </SmoothScrollProvider>
+        </BrowserRouter>
+      </AuthProvider>
+    </MotionConfig>
+  );
+}
