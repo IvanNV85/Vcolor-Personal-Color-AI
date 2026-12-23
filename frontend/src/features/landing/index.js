@@ -1,5 +1,8 @@
 export { HeroSection } from './components/HeroSection';
 export { HowItWorks } from './components/HowItWorks';
+export { SeasonWheel } from './components/SeasonWheel';
+export { SeasonLegendGrid } from './components/SeasonLegendGrid';
+export { SeasonDetailCard } from './components/SeasonDetailCard';
 export { DrapingShowcase } from './components/DrapingShowcase';
 export { FaqSection } from './components/FaqSection';
 export { DiagnosticQuizModal } from './components/DiagnosticQuizModal';
