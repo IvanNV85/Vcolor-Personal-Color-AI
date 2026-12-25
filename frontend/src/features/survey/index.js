@@ -1,1 +1,1 @@
-export { SurveyBanner } from './SurveyBanner';
+export { SurveyBanner } from './components/SurveyBanner';

@@ -1,6 +1,10 @@
-export { HeroSection } from './HeroSection';
-export { HowItWorks } from './HowItWorks';
-export { DrapingShowcase } from './DrapingShowcase';
-export { FaqSection } from './FaqSection';
-export { DiagnosticQuizModal } from './DiagnosticQuizModal';
-export { LandingPage } from './LandingPage';
+export { HeroSection } from './components/HeroSection';
+export { HowItWorks } from './components/HowItWorks';
+export { SeasonWheel } from './components/SeasonWheel';
+export { SeasonLegendGrid } from './components/SeasonLegendGrid';
+export { SeasonDetailCard } from './components/SeasonDetailCard';
+export { DrapingShowcase } from './components/DrapingShowcase';
+export { FaqSection } from './components/FaqSection';
+export { FinalCtaSection } from './components/FinalCtaSection';
+export { DiagnosticQuizModal } from './components/DiagnosticQuizModal';
+export { LandingPage } from './pages/LandingPage';
