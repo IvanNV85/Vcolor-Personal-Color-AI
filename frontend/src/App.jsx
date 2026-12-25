@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { Header, Footer, SmoothScrollProvider } from './components/layout';
+import { Header, Footer, SmoothScrollProvider, SnowfallOverlay } from './components/layout';
 import { PageTransition } from './components/ui';
 import { AuthProvider, ProtectedRoute, AuthPage } from './features/auth';
 import { LandingPage } from './features/landing';
@@ -43,6 +43,7 @@ export default function App() {
         <BrowserRouter>
           <SmoothScrollProvider>
             <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+              <SnowfallOverlay />
               <Header />
               <main className="w-full flex-1 bg-surface overflow-x-hidden">
                 <AppRoutes />

@@ -1,2 +1,2 @@
-export { BeautyCard } from './BeautyCard';
-export { ShareButton } from './ShareButton';
+export { BeautyCard } from './components/BeautyCard';
+export { ShareButton } from './components/ShareButton';

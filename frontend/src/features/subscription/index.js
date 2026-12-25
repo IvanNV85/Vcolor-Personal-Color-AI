@@ -1,2 +1,2 @@
-export { useSubscription } from './useSubscription';
-export { PricingSection } from './PricingSection';
+export { useSubscription } from './hooks/useSubscription';
+export { PricingSection } from './components/PricingSection';

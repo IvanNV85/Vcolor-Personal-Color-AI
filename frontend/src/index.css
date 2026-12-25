@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-primary: 119 90 25;
+  --color-primary-container: 197 160 89;
+  --color-on-primary-container: 78 55 0;
+  --color-primary-fixed: 255 222 165;
+  --color-on-primary-fixed: 38 25 0;
+  --color-surface: 251 249 245;
+  --color-surface-container-low: 245 243 239;
+  --color-surface-container: 239 238 234;
+  --color-secondary-container: 238 223 225;
+  --color-on-secondary-container: 108 98 100;
+}
+
+[data-theme='christmas'] {
+  --color-primary: 139 30 43;
+  --color-primary-container: 166 44 59;
+  --color-on-primary-container: 255 255 255;
+  --color-primary-fixed: 249 224 227;
+  --color-on-primary-fixed: 92 16 26;
+  --color-surface: 251 247 242;
+  --color-surface-container-low: 246 239 233;
+  --color-surface-container: 240 231 224;
+  --color-secondary-container: 227 238 232;
+  --color-on-secondary-container: 31 74 56;
+}
+
 /* ==========================================================================
    V-color — Custom Styles & Taste-Skill Enhancements
    Editorial Micro-interactions, Resets & Responsive Mobile-First
