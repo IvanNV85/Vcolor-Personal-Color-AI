@@ -1,4 +1,5 @@
 export { HeroSection } from './components/HeroSection';
+export { PersonalColorIntro } from './components/PersonalColorIntro';
 export { HowItWorks } from './components/HowItWorks';
 export { SeasonWheel } from './components/SeasonWheel';
 export { SeasonLegendGrid } from './components/SeasonLegendGrid';

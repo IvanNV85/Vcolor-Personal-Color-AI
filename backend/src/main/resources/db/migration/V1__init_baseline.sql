@@ -1,0 +1,2 @@
+-- V1: Baseline migration for V-Color backend
+-- Subsequent schema changes must be added as V2__..., V3__..., etc.
