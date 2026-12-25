@@ -3,6 +3,7 @@ import { MainLayout } from '../../../components/layout';
 import { Reveal, Toast } from '../../../components/ui';
 import { PricingSection } from '../../subscription';
 import { HeroSection } from '../components/HeroSection';
+import { PersonalColorIntro } from '../components/PersonalColorIntro';
 import { HowItWorks } from '../components/HowItWorks';
 import { DrapingShowcase } from '../components/DrapingShowcase';
 import { FaqSection } from '../components/FaqSection';
@@ -17,6 +18,9 @@ export function LandingPage() {
     <MainLayout>
       <HeroSection onOpenQuiz={() => setQuizOpen(true)} />
       <Reveal>
+        <PersonalColorIntro />
+      </Reveal>
+      <Reveal delay={0.05}>
         <HowItWorks />
       </Reveal>
       <Reveal delay={0.05}>
