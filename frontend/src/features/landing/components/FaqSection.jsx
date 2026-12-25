@@ -3,8 +3,16 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 const FAQS = [
   {
+    q: 'Personal color (màu sắc cá nhân) là gì?',
+    a: 'Là phương pháp phân tích sắc tố da, tóc, mắt để tìm nhóm màu (mùa) tôn da bạn nhất, từ đó chọn đúng son, phấn, nền và trang phục.',
+  },
+  {
+    q: 'Hệ 16 Seasons khác gì hệ 4 mùa thường gặp?',
+    a: 'Hệ 16 chia mỗi mùa thành 4 biến thể theo tông ấm/lạnh, độ sáng và độ bão hòa — chính xác hơn nhiều cho sắc da người Việt so với hệ 4 mùa cơ bản.',
+  },
+  {
     q: 'Phân tích Personal Color bằng AI của V-color có chính xác không?',
-    a: 'AI Skin Lab trích xuất sắc tố Melanin, Hemoglobin và cân bằng trắng tự động từ ảnh chân dung, kết hợp câu hỏi bổ trợ để phân loại vào 12 tiểu hệ sắc ký với độ tương đồng cao.',
+    a: 'AI Skin Lab trích xuất sắc tố Melanin, Hemoglobin và cân bằng trắng tự động từ ảnh chân dung, kết hợp câu hỏi bổ trợ để phân loại vào 16 tiểu hệ sắc ký với độ tương đồng cao.',
   },
   {
     q: 'Tôi cần chuẩn bị ảnh selfie như thế nào để quét chuẩn nhất?',
@@ -21,7 +29,7 @@ const FAQS = [
 ];
 
 export function FaqSection() {
-  const [openIdx, setOpenIdx] = useState(0);
+  const [openQuestion, setOpenQuestion] = useState(FAQS[0].q);
 
   return (
     <section id="faqSection" className="w-full px-6 lg:px-12 py-20">
@@ -34,8 +42,8 @@ export function FaqSection() {
         </div>
 
         <div className="flex flex-col gap-3">
-          {FAQS.map((item, idx) => {
-            const isOpen = openIdx === idx;
+          {FAQS.map((item) => {
+            const isOpen = openQuestion === item.q;
             return (
               <div
                 key={item.q}
@@ -43,7 +51,8 @@ export function FaqSection() {
               >
                 <button
                   type="button"
-                  onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenQuestion(isOpen ? null : item.q)}
                   className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left font-headline-sm text-base font-semibold text-on-surface"
                 >
                   <span>{item.q}</span>
@@ -58,6 +67,7 @@ export function FaqSection() {
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
+                      key={item.q}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
