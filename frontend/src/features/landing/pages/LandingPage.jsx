@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { MainLayout } from '../../../components/layout';
 import { Reveal, Toast } from '../../../components/ui';
 import { PricingSection } from '../../subscription';
-import { SurveyBanner } from '../../survey';
 import { HeroSection } from '../components/HeroSection';
 import { HowItWorks } from '../components/HowItWorks';
 import { DrapingShowcase } from '../components/DrapingShowcase';
 import { FaqSection } from '../components/FaqSection';
+import { FinalCtaSection } from '../components/FinalCtaSection';
 import { DiagnosticQuizModal } from '../components/DiagnosticQuizModal';
 
 export function LandingPage() {
@@ -33,7 +33,7 @@ export function LandingPage() {
         <FaqSection />
       </Reveal>
       <Reveal delay={0.05}>
-        <SurveyBanner onSubmitted={setToastMsg} />
+        <FinalCtaSection onOpenQuiz={() => setQuizOpen(true)} />
       </Reveal>
 
       <DiagnosticQuizModal isOpen={quizOpen} onClose={() => setQuizOpen(false)} />

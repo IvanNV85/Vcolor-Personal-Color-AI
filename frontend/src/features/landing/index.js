@@ -5,5 +5,6 @@ export { SeasonLegendGrid } from './components/SeasonLegendGrid';
 export { SeasonDetailCard } from './components/SeasonDetailCard';
 export { DrapingShowcase } from './components/DrapingShowcase';
 export { FaqSection } from './components/FaqSection';
+export { FinalCtaSection } from './components/FinalCtaSection';
 export { DiagnosticQuizModal } from './components/DiagnosticQuizModal';
 export { LandingPage } from './pages/LandingPage';
