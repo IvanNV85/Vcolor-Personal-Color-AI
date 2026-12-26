@@ -28,7 +28,7 @@ export function SnowfallOverlay() {
     resize();
     window.addEventListener('resize', resize);
 
-    const count = isTet ? 28 : 55;
+    const count = isTet ? 12 : 55;
     const particles = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
