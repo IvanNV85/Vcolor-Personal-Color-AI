@@ -5,7 +5,7 @@ import { useHomepageTheme } from '../../../hooks/useHomepageTheme';
 
 export function HeroSection({ onOpenQuiz }) {
   const canvasRef = useRef(null);
-  const { isChristmas } = useHomepageTheme();
+  const { isChristmas, isTet } = useHomepageTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -26,7 +26,13 @@ export function HeroSection({ onOpenQuiz }) {
     resize();
     window.addEventListener('resize', resize);
 
-    const ribbons = isChristmas
+    const ribbons = isTet
+      ? [
+          { color: 'rgba(242, 156, 168, 0.16)', amp: 34, freq: 0.004, yOffset: 0.36, speed: 0.01 },
+          { color: 'rgba(242, 182, 46, 0.11)', amp: 42, freq: 0.003, yOffset: 0.56, speed: -0.008 },
+          { color: 'rgba(181, 32, 46, 0.07)', amp: 28, freq: 0.005, yOffset: 0.74, speed: 0.012 },
+        ]
+      : isChristmas
       ? [
           { color: 'rgba(139, 30, 43, 0.07)', amp: 34, freq: 0.004, yOffset: 0.36, speed: 0.01 },
           { color: 'rgba(31, 74, 56, 0.06)', amp: 44, freq: 0.003, yOffset: 0.56, speed: -0.008 },
@@ -70,13 +76,15 @@ export function HeroSection({ onOpenQuiz }) {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };
-  }, [isChristmas]);
+  }, [isChristmas, isTet]);
 
   return (
     <section
       id="heroSection"
       className={`w-full min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center px-6 lg:px-12 py-14 lg:py-20 relative overflow-hidden select-none transition-colors duration-500 ${
-        isChristmas
+        isTet
+          ? 'bg-gradient-to-b from-[#FFF6EC] via-[#FAEFE2] to-[#F4E3D4]'
+          : isChristmas
           ? 'bg-gradient-to-b from-[#FBF6F0] via-[#F6ECE6] to-[#EFE2D9]'
           : 'bg-gradient-to-b from-[#F4EFE6] via-[#F6F1E8] to-[#EDE5D8]'
       }`}
@@ -101,11 +109,7 @@ export function HeroSection({ onOpenQuiz }) {
           className="font-display-lg text-display-lg-mobile sm:text-5xl lg:text-[62px] text-on-surface tracking-tight leading-[1.1] mb-space-md"
         >
           Đánh Thức{' '}
-          <span
-            className={`italic font-normal transition-colors duration-500 ${
-              isChristmas ? 'text-[#8B1E2B]' : 'text-primary'
-            }`}
-          >
+          <span className="italic font-normal text-primary transition-colors duration-500">
             Vẻ Đẹp Độc Bản
           </span>{' '}
           <br className="hidden sm:inline" />
@@ -132,11 +136,7 @@ export function HeroSection({ onOpenQuiz }) {
           <button
             type="button"
             onClick={onOpenQuiz}
-            className={`taste-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-sans text-sm font-semibold tracking-normal shadow-lg hover:shadow-xl group transition-colors duration-300 ${
-              isChristmas
-                ? 'bg-[#8B1E2B] text-white hover:bg-[#1F4A38]'
-                : 'bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary'
-            }`}
+            className="taste-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-sans text-sm font-semibold tracking-normal shadow-lg hover:shadow-xl group transition-colors duration-300 bg-primary text-on-primary hover:bg-primary/90"
           >
             <span
               className="material-symbols-outlined text-[19px] transition-transform group-hover:rotate-12"

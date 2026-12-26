@@ -28,6 +28,19 @@
   --color-on-secondary-container: 31 74 56;
 }
 
+[data-theme='tet'] {
+  --color-primary: 181 32 46;
+  --color-primary-container: 242 182 46;
+  --color-on-primary-container: 122 20 32;
+  --color-primary-fixed: 253 236 239;
+  --color-on-primary-fixed: 122 20 32;
+  --color-surface: 255 246 236;
+  --color-surface-container-low: 250 238 225;
+  --color-surface-container: 244 228 212;
+  --color-secondary-container: 253 236 239;
+  --color-on-secondary-container: 122 20 32;
+}
+
 /* ==========================================================================
    V-color — Custom Styles & Taste-Skill Enhancements
    Editorial Micro-interactions, Resets & Responsive Mobile-First
