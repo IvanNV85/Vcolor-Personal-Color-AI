@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../features/auth';
 import { useSmoothScroll } from '../../hooks/useSmoothScroll';
-import { useHomepageTheme } from '../../hooks/useHomepageTheme';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import { UserMenu } from './UserMenu';
 import { MobileDrawer } from './MobileDrawer';
 
@@ -17,7 +17,6 @@ const NAV_ITEMS = [
 export function Header() {
   const { isAuthenticated, user, profile, logout } = useAuth();
   const { stopScroll, startScroll } = useSmoothScroll();
-  const { isChristmas, toggleTheme } = useHomepageTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -103,22 +102,7 @@ export function Header() {
 
           {/* Actions & Status Profile */}
           <div className="flex items-center gap-space-sm sm:gap-space-md shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-pressed={isChristmas}
-              title={isChristmas ? 'Chuyển về giao diện mặc định' : 'Bật giao diện Giáng Sinh'}
-              className={`h-9 inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 rounded-full border font-sans text-xs font-semibold transition-all duration-300 ${
-                isChristmas
-                  ? 'bg-primary/10 border-primary/35 text-primary shadow-2xs'
-                  : 'bg-surface-container-low border-outline-variant/40 text-on-surface-variant hover:border-primary/40 hover:text-primary'
-              }`}
-            >
-              <span className="material-symbols-outlined text-[16px]">
-                {isChristmas ? 'park' : 'ac_unit'}
-              </span>
-              <span className="hidden sm:inline">{isChristmas ? 'Giáng Sinh' : 'Mặc định'}</span>
-            </button>
+            <ThemeSwitcher />
 
             {isAuthenticated ? (
               <div className="hidden sm:flex">

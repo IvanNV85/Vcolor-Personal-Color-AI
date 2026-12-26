@@ -18,7 +18,7 @@ const SUPPORT_LINKS = [
   { label: 'Cách hoạt động', to: '/#seasonsSection' },
   { label: 'Gói thành viên', to: '/#subscriptionSection' },
   { label: 'Hỏi đáp (FAQ)', to: '/#faqSection' },
-  { label: 'Góp ý nhanh', to: '/#surveySection' },
+  { label: 'Góp ý nhanh', to: '/#ctaSection' },
 ];
 
 export function Footer() {
@@ -26,7 +26,6 @@ export function Footer() {
     <footer className="w-full bg-surface-container-low text-on-surface-variant border-t border-outline-variant/20">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-14 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
-          {/* Brand Column */}
           <div className="lg:col-span-4 flex flex-col items-start gap-4">
             <Link to="/" className="flex items-center gap-3 group">
               <img
@@ -64,7 +63,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Explore Column */}
           <div className="lg:col-span-3 flex flex-col gap-3">
             <h4 className="font-label-md text-xs tracking-widest text-primary uppercase font-semibold">
               Khám phá
@@ -80,7 +78,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support Column */}
           <div className="lg:col-span-2 flex flex-col gap-3">
             <h4 className="font-label-md text-xs tracking-widest text-primary uppercase font-semibold">
               Hỗ trợ
@@ -96,7 +93,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Experience CTA Column */}
           <div className="lg:col-span-3 flex flex-col items-start gap-3">
             <h4 className="font-label-md text-xs tracking-widest text-primary uppercase font-semibold">
               Trải nghiệm
@@ -117,28 +113,13 @@ export function Footer() {
         <div className="pt-6 border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-xs text-outline">
           <span>© 2026 V-color — Personal Color AI.</span>
           <div className="flex items-center gap-5">
-            <a
-              href="https://www.tiktok.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-on-surface transition-colors"
-            >
+            <a href="https://www.tiktok.com" target="_blank" rel="noreferrer" className="hover:text-on-surface transition-colors">
               TikTok
             </a>
-            <a
-              href="https://www.instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-on-surface transition-colors"
-            >
+            <a href="https://www.instagram.com" target="_blank" rel="noreferrer" className="hover:text-on-surface transition-colors">
               Instagram
             </a>
-            <a
-              href="https://www.facebook.com"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-on-surface transition-colors"
-            >
+            <a href="https://www.facebook.com" target="_blank" rel="noreferrer" className="hover:text-on-surface transition-colors">
               Facebook
             </a>
           </div>

@@ -22,12 +22,14 @@ export function ShareButton({ season, userName, onShared }) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const isChristmas = document.documentElement.getAttribute('data-theme') === 'christmas';
-    const primaryColor = isChristmas ? '#8B1E2B' : '#775A19';
-    const borderColor = isChristmas ? '#A62C3B' : '#C5A059';
+    const activeTheme = document.documentElement.getAttribute('data-theme');
+    const isChristmas = activeTheme === 'christmas';
+    const isTet = activeTheme === 'tet';
+    const primaryColor = isTet ? '#B8292F' : isChristmas ? '#8B1E2B' : '#775A19';
+    const borderColor = isTet ? '#D49B35' : isChristmas ? '#A62C3B' : '#C5A059';
 
-    // Warm cream / winter cream background
-    ctx.fillStyle = isChristmas ? '#FBF7F2' : '#FBF9F5';
+    // Warm cream / winter cream / spring cream background
+    ctx.fillStyle = isTet ? '#FCF8F2' : isChristmas ? '#FBF7F2' : '#FBF9F5';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Subtle border
