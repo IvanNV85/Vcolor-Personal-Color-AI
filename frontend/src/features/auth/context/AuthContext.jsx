@@ -1,15 +1,42 @@
-import { createContext, useContext, useState, useCallback } from 'react';
-import { STORAGE_KEYS, readStorage, writeStorage, removeStorage } from '../../../utils/storage';
+import { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import {
+  STORAGE_KEYS,
+  readStorage,
+  writeStorage,
+  removeStorage,
+  getAuthToken,
+  setAuthToken,
+  clearAuthToken,
+} from '../../../utils/storage';
+import { setUnauthorizedHandler } from '../../../services/apiClient';
+import { loginApi, registerApi, getCurrentUserApi } from '../../../services/authService';
 
 const AuthContext = createContext(null);
 
 const DEFAULT_AVATAR = '/assets/images/portraits/thao_linh_soft_autumn.jpg';
 
+function normalizeUser(apiUser) {
+  if (!apiUser) return null;
+  const fullName = apiUser.fullName || apiUser.name || '';
+  return {
+    id: apiUser.id ?? null,
+    email: apiUser.email,
+    fullName,
+    name: fullName,
+    role: apiUser.role || 'USER',
+    createdAt: apiUser.createdAt || null,
+  };
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
+    const token = getAuthToken();
+    if (!token) return null;
     const saved = readStorage(STORAGE_KEYS.SESSION, null);
-    return saved && saved.email ? saved : null;
+    return saved && saved.email ? normalizeUser(saved) : null;
   });
+
+  const [isInitializing, setIsInitializing] = useState(() => Boolean(getAuthToken()));
 
   const [profile, setProfile] = useState(() => {
     const saved = readStorage(STORAGE_KEYS.PROFILE, {});
@@ -24,71 +51,103 @@ export function AuthProvider({ children }) {
     };
   });
 
-  const persistSession = useCallback((userData) => {
-    const sessionObj = {
-      name: userData.name,
-      email: userData.email,
-      loggedInAt: new Date().toISOString(),
-    };
-    writeStorage(STORAGE_KEYS.SESSION, sessionObj);
-    setUser(sessionObj);
+  const persistSession = useCallback((apiUser, accessToken, rememberMe = true) => {
+    const normalized = normalizeUser(apiUser);
+    if (accessToken) {
+      setAuthToken(accessToken, rememberMe);
+    }
+    writeStorage(STORAGE_KEYS.SESSION, normalized);
+    setUser(normalized);
 
     setProfile((prev) => {
-      const next = { ...prev, name: userData.name, email: userData.email };
+      const next = {
+        ...prev,
+        name: normalized.fullName || prev.name,
+        email: normalized.email,
+      };
       writeStorage(STORAGE_KEYS.PROFILE, next);
       return next;
     });
+
+    return normalized;
   }, []);
 
+  const logout = useCallback(() => {
+    clearAuthToken();
+    removeStorage(STORAGE_KEYS.SESSION);
+    setUser(null);
+  }, []);
+
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      removeStorage(STORAGE_KEYS.SESSION);
+      setUser(null);
+    });
+    return () => setUnauthorizedHandler(null);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    const token = getAuthToken();
+    if (!token) {
+      return;
+    }
+
+    getCurrentUserApi()
+      .then((apiUser) => {
+        if (!active) return;
+        persistSession(apiUser);
+      })
+      .catch(() => {
+        if (!active) return;
+        logout();
+      })
+      .finally(() => {
+        if (active) setIsInitializing(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [persistSession, logout]);
+
   const login = useCallback(
-    ({ email, password }) => {
+    async ({ email, password, rememberMe = true }) => {
       const normalizedEmail = email.trim().toLowerCase();
       if (!normalizedEmail || !normalizedEmail.includes('@')) {
         return { ok: false, error: 'Vui lòng nhập địa chỉ email hợp lệ.' };
       }
-      if (!password || password.length < 6) {
-        return { ok: false, error: 'Mật khẩu cần có ít nhất 6 ký tự.' };
+      if (!password) {
+        return { ok: false, error: 'Vui lòng nhập mật khẩu.' };
       }
 
-      const accounts = readStorage(STORAGE_KEYS.ACCOUNTS, []);
-      const matched = accounts.find(
-        (acc) => acc.email === normalizedEmail && acc.password === password
-      );
-
-      if (accounts.length > 0 && !matched && normalizedEmail !== 'demo@vcolor.vn') {
-        const emailExists = accounts.some((acc) => acc.email === normalizedEmail);
-        if (emailExists) {
-          return { ok: false, error: 'Mật khẩu chưa chính xác. Vui lòng kiểm tra lại.' };
-        }
+      try {
+        const res = await loginApi({ email: normalizedEmail, password });
+        const normalized = persistSession(res.user, res.accessToken, rememberMe);
+        return { ok: true, user: normalized };
+      } catch (err) {
+        return {
+          ok: false,
+          error: err?.message || 'Email hoặc mật khẩu không chính xác.',
+        };
       }
-
-      const nextUser = matched || {
-        name:
-          normalizedEmail === 'demo@vcolor.vn'
-            ? 'Nguyễn Thảo Linh'
-            : normalizedEmail.split('@')[0],
-        email: normalizedEmail,
-      };
-
-      persistSession(nextUser);
-      return { ok: true, user: nextUser };
     },
     [persistSession]
   );
 
   const register = useCallback(
-    ({ name, email, password, confirmPassword, agreeTerms }) => {
+    async ({ name, email, password, confirmPassword, agreeTerms }) => {
       const trimmedName = name.trim();
       const normalizedEmail = email.trim().toLowerCase();
 
-      if (trimmedName.length < 2) {
-        return { ok: false, error: 'Vui lòng nhập họ và tên của bạn.' };
+      if (trimmedName.length < 2 || trimmedName.length > 120) {
+        return { ok: false, error: 'Họ và tên phải từ 2 đến 120 ký tự.' };
       }
       if (!normalizedEmail || !normalizedEmail.includes('@')) {
         return { ok: false, error: 'Vui lòng nhập địa chỉ email hợp lệ.' };
       }
-      if (!password || password.length < 6) {
-        return { ok: false, error: 'Mật khẩu cần tối thiểu 6 ký tự.' };
+      if (!password || password.length < 6 || password.length > 100) {
+        return { ok: false, error: 'Mật khẩu phải từ 6 đến 100 ký tự.' };
       }
       if (password !== confirmPassword) {
         return { ok: false, error: 'Mật khẩu nhập lại không khớp.' };
@@ -97,38 +156,23 @@ export function AuthProvider({ children }) {
         return { ok: false, error: 'Bạn cần đồng ý với Điều khoản dịch vụ để đăng ký.' };
       }
 
-      const accounts = readStorage(STORAGE_KEYS.ACCOUNTS, []);
-      if (accounts.some((acc) => acc.email === normalizedEmail)) {
+      try {
+        const res = await registerApi({
+          fullName: trimmedName,
+          email: normalizedEmail,
+          password,
+        });
+        const normalized = persistSession(res.user, res.accessToken, true);
+        return { ok: true, user: normalized };
+      } catch (err) {
         return {
           ok: false,
-          error: 'Email này đã được đăng ký. Bạn hãy chuyển sang tab Đăng Nhập.',
+          error: err?.message || 'Đăng ký thất bại. Vui lòng thử lại.',
         };
       }
-
-      const newUser = { name: trimmedName, email: normalizedEmail, password };
-      writeStorage(STORAGE_KEYS.ACCOUNTS, [...accounts, newUser]);
-      persistSession(newUser);
-      return { ok: true, user: newUser };
     },
     [persistSession]
   );
-
-  const socialLogin = useCallback(
-    (provider) => {
-      const demoUser = {
-        name: 'Nguyễn Thảo Linh',
-        email: `user.${provider.toLowerCase()}@vcolor.vn`,
-      };
-      persistSession(demoUser);
-      return { ok: true, user: demoUser };
-    },
-    [persistSession]
-  );
-
-  const logout = useCallback(() => {
-    removeStorage(STORAGE_KEYS.SESSION);
-    setUser(null);
-  }, []);
 
   const updateProfile = useCallback((patch) => {
     setProfile((prev) => {
@@ -144,9 +188,9 @@ export function AuthProvider({ children }) {
         user,
         profile,
         isAuthenticated: Boolean(user),
+        isInitializing,
         login,
         register,
-        socialLogin,
         logout,
         updateProfile,
       }}
