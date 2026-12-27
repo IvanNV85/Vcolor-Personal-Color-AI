@@ -9,7 +9,7 @@ import { RegisterForm } from '../components/RegisterForm';
 import { SocialAuth } from '../components/SocialAuth';
 
 export function AuthPage() {
-  const { user, isAuthenticated, login, register, socialLogin, logout } = useAuth();
+  const { user, isAuthenticated, login, register, logout } = useAuth();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
@@ -36,42 +36,37 @@ export function AuthPage() {
     setFeedback(null);
   };
 
-  const handleLogin = (payload) => {
+  const handleLogin = async (payload) => {
     setIsLoading(true);
-    setTimeout(() => {
-      const res = login(payload);
-      setIsLoading(false);
-      if (!res.ok) {
-        setFeedback({ type: 'error', message: res.error });
-        return;
-      }
-      setFeedback({ type: 'success', message: `Chào mừng ${res.user.name}, đang chuyển trang...` });
-      setTimeout(() => navigate(safeRedirect || '/dossier'), 450);
-    }, 350);
+    setFeedback(null);
+    const res = await login(payload);
+    setIsLoading(false);
+    if (!res.ok) {
+      setFeedback({ type: 'error', message: res.error });
+      return;
+    }
+    setFeedback({ type: 'success', message: `Chào mừng ${res.user.fullName || res.user.email}, đang chuyển trang...` });
+    setTimeout(() => navigate(safeRedirect || '/dossier'), 350);
   };
 
-  const handleRegister = (payload) => {
+  const handleRegister = async (payload) => {
     setIsLoading(true);
-    setTimeout(() => {
-      const res = register(payload);
-      setIsLoading(false);
-      if (!res.ok) {
-        setFeedback({ type: 'error', message: res.error });
-        return;
-      }
-      setFeedback({ type: 'success', message: `Tạo tài khoản thành công cho ${res.user.name}!` });
-      setTimeout(() => navigate(safeRedirect || '/studio'), 450);
-    }, 350);
+    setFeedback(null);
+    const res = await register(payload);
+    setIsLoading(false);
+    if (!res.ok) {
+      setFeedback({ type: 'error', message: res.error });
+      return;
+    }
+    setFeedback({ type: 'success', message: `Tạo tài khoản thành công cho ${res.user.fullName || res.user.email}!` });
+    setTimeout(() => navigate(safeRedirect || '/studio'), 350);
   };
 
   const handleSocial = (provider) => {
-    setIsLoading(true);
-    socialLogin(provider);
-    setFeedback({ type: 'success', message: `Đăng nhập nhanh qua ${provider} thành công!` });
-    setTimeout(() => {
-      setIsLoading(false);
-      navigate(safeRedirect || '/dossier');
-    }, 450);
+    setFeedback({
+      type: 'info',
+      message: `Đăng nhập qua ${provider} hiện chưa được hỗ trợ. Vui lòng sử dụng email và mật khẩu.`,
+    });
   };
 
   const feedbackStyle =

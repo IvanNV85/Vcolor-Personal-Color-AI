@@ -4,6 +4,7 @@ import { Spinner } from '../../../components/ui';
 export function LoginForm({ onSubmit, onFeedback, isLoading = false }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(true);
   const [showPass, setShowPass] = useState(false);
   const [errors, setErrors] = useState({});
 
@@ -13,36 +14,22 @@ export function LoginForm({ onSubmit, onFeedback, isLoading = false }) {
     if (!email.trim() || !email.includes('@')) {
       nextErrors.email = 'Email chưa đúng định dạng.';
     }
-    if (!password || password.length < 6) {
-      nextErrors.password = 'Mật khẩu cần tối thiểu 6 ký tự.';
+    if (!password) {
+      nextErrors.password = 'Mật khẩu không được để trống.';
     }
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       return;
     }
     setErrors({});
-    onSubmit?.({ email, password });
-  };
-
-  const handleDemo = () => {
-    setEmail('demo@vcolor.vn');
-    setPassword('vcolor123');
-    setErrors({});
-    onFeedback?.({
-      type: 'info',
-      message: 'Đã điền tài khoản trải nghiệm nhanh. Nhấn "Đăng Nhập" để tiếp tục.',
-    });
+    onSubmit?.({ email, password, rememberMe });
   };
 
   const handleForgot = () => {
-    if (email.trim().includes('@')) {
-      onFeedback?.({
-        type: 'info',
-        message: `Hướng dẫn đặt lại mật khẩu đã được gửi tới ${email.trim()} (chế độ demo).`,
-      });
-    } else {
-      setErrors({ email: 'Vui lòng nhập email trước khi bấm Quên mật khẩu.' });
-    }
+    onFeedback?.({
+      type: 'info',
+      message: 'Tính năng đặt lại mật khẩu đang được phát triển.',
+    });
   };
 
   return (
@@ -141,18 +128,12 @@ export function LoginForm({ onSubmit, onFeedback, isLoading = false }) {
         <label className="inline-flex items-center gap-2 cursor-pointer select-none">
           <input
             type="checkbox"
-            defaultChecked
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)}
             className="w-4 h-4 rounded border-outline-variant text-primary accent-primary focus-visible:ring-2 focus-visible:ring-primary/40"
           />
           <span className="font-body-sm text-on-surface-variant">Ghi nhớ đăng nhập</span>
         </label>
-        <button
-          type="button"
-          onClick={handleDemo}
-          className="font-label-sm text-primary hover:underline font-semibold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-        >
-          Dùng tài khoản demo
-        </button>
       </div>
 
       <button

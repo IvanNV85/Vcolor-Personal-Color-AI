@@ -21,7 +21,7 @@ function GoogleLogo() {
   );
 }
 
-export function SocialAuth({ onSocialLogin, disabled = false }) {
+export function SocialAuth({ onSocialLogin }) {
   return (
     <>
       <div className="relative my-4 flex items-center justify-center">
@@ -34,12 +34,16 @@ export function SocialAuth({ onSocialLogin, disabled = false }) {
 
       <button
         type="button"
-        disabled={disabled}
+        disabled
+        title="Tính năng đăng nhập Google sắp ra mắt"
         onClick={() => onSocialLogin?.('Google')}
-        className="taste-btn w-full py-2.5 px-4 rounded-xl bg-white hover:bg-surface-container-low border border-outline-variant/40 font-label-md text-[13px] text-[#1F1F1F] font-semibold flex items-center justify-center gap-2.5 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
+        className="w-full py-2.5 px-4 rounded-xl bg-surface-container-low border border-outline-variant/30 font-label-md text-[13px] text-on-surface-variant font-semibold flex items-center justify-center gap-2.5 opacity-60 cursor-not-allowed"
       >
         <GoogleLogo />
         <span>Tiếp tục với Google</span>
+        <span className="ml-1 px-2 py-0.5 rounded-full bg-surface-container text-[10px] uppercase tracking-wider text-outline">
+          Sắp ra mắt
+        </span>
       </button>
     </>
   );
