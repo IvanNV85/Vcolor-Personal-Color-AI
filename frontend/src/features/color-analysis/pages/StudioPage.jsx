@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MainLayout } from '../../../components/layout';
 import { Toast } from '../../../components/ui';
 import { useAuth } from '../../auth';
 import { useSubscription } from '../../subscription';
+import { useGuestTrial } from '../../../hooks/useGuestTrial';
 import { RecommendationList } from '../../recommendation';
 import { STORAGE_KEYS, readStorage, writeStorage } from '../../../utils/storage';
 import { SEASONS_DATA } from '../data/seasonsData';
@@ -46,8 +48,9 @@ function inferSeasonFromAnswers(answers) {
 }
 
 export function StudioPage() {
-  const { updateProfile } = useAuth();
+  const { isAuthenticated, updateProfile } = useAuth();
   const { tier, remaining, freeLimit, canAnalyze, consumeAnalysis } = useSubscription();
+  const { hasUsedGuestTrial, recordGuestTrial } = useGuestTrial();
 
   const [step, setStep] = useState('upload'); // 'upload' | 'scanning' | 'result'
   const [portraitUrl, setPortraitUrl] = useState('');
@@ -57,7 +60,13 @@ export function StudioPage() {
   const [hasConsent, setHasConsent] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
 
+  const guestLocked = !isAuthenticated && hasUsedGuestTrial;
+
   const startScan = (imgUrl, seasonId) => {
+    if (guestLocked) {
+      setToastMsg('Bạn đã dùng hết 1 lượt trải nghiệm miễn phí. Đăng nhập để quét tiếp!');
+      return;
+    }
     if (!hasConsent) {
       setToastMsg('Vui lòng tích đồng ý xử lý ảnh chân dung trước khi bắt đầu quét.');
       return;
@@ -88,6 +97,14 @@ export function StudioPage() {
         seasonName: season.name,
         undertone: season.temperature,
       });
+      if (!isAuthenticated) {
+        recordGuestTrial({
+          seasonId: season.id,
+          seasonName: season.name,
+          undertone: season.temperature,
+          portraitUrl,
+        });
+      }
 
       const history = readStorage(STORAGE_KEYS.HISTORY, []);
       const entry = {
@@ -103,7 +120,7 @@ export function StudioPage() {
     }, 550);
 
     return () => clearTimeout(doneTimer);
-  }, [step, stageIdx, selectedSeasonId, portraitUrl, consumeAnalysis, updateProfile]);
+  }, [step, stageIdx, selectedSeasonId, portraitUrl, consumeAnalysis, updateProfile, isAuthenticated, recordGuestTrial]);
 
   const currentStage = SCAN_STAGES[stageIdx];
   const activeSeason = SEASONS_DATA[selectedSeasonId] || SEASONS_DATA['soft-autumn'];
@@ -124,15 +141,55 @@ export function StudioPage() {
 
         <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">
           Khu vực quét hình ảnh Skin Lens và chẩn đoán dải màu tự động dành cho khách hàng.
-          {tier === 'freemium' && (
+          {!isAuthenticated ? (
             <span className="block mt-1 font-label-sm text-xs text-primary font-semibold">
-              Gói Freemium: Còn {remaining}/{freeLimit} lượt quét hôm nay
+              {guestLocked
+                ? 'Bạn đã dùng 1 lượt trải nghiệm miễn phí — Đăng nhập để quét thêm và lưu hồ sơ'
+                : 'Trải nghiệm Freemium: 1 lượt quét miễn phí không cần đăng nhập'}
             </span>
+          ) : (
+            tier === 'freemium' && (
+              <span className="block mt-1 font-label-sm text-xs text-primary font-semibold">
+                Gói Freemium: Còn {remaining}/{freeLimit} lượt quét hôm nay
+              </span>
+            )
           )}
         </p>
 
         <AnimatePresence mode="wait">
-          {step === 'upload' && (
+          {step === 'upload' && guestLocked && (
+            <motion.div
+              key="guest-locked"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              className="w-full max-w-xl p-6 sm:p-8 rounded-3xl bg-surface-container-lowest border border-primary/25 shadow-md flex flex-col items-center gap-4 text-center"
+            >
+              <span className="material-symbols-outlined text-primary text-[36px]">lock_open</span>
+              <h2 className="font-headline-sm text-xl text-on-surface font-semibold">
+                Bạn đã hoàn thành 1 lượt quét miễn phí
+              </h2>
+              <p className="font-body-md text-sm text-on-surface-variant">
+                Đăng nhập hoặc tạo tài khoản miễn phí để tiếp tục quét thêm lần mới và lưu trữ Hồ sơ Sắc diện lâu dài.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <Link
+                  to="/auth?redirect=studio"
+                  className="px-6 py-3 rounded-full bg-primary text-on-primary font-sans text-sm font-semibold hover:bg-primary/90"
+                >
+                  Đăng nhập để quét tiếp
+                </Link>
+                <Link
+                  to="/studio/dossier"
+                  className="px-6 py-3 rounded-full bg-surface-container border border-outline-variant/40 text-on-surface font-sans text-sm font-semibold hover:bg-surface-container-high"
+                >
+                  Xem kết quả vừa quét
+                </Link>
+              </div>
+            </motion.div>
+          )}
+
+          {step === 'upload' && !guestLocked && (
             <motion.div
               key="upload"
               initial={{ opacity: 0, y: 14 }}
@@ -226,6 +283,20 @@ export function StudioPage() {
                 portraitUrl={portraitUrl}
                 onReset={() => setStep('upload')}
               />
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  to="/studio/dossier"
+                  className="px-6 py-3 rounded-full bg-primary text-on-primary font-sans text-sm font-semibold shadow-sm hover:bg-primary/90"
+                >
+                  Bước 2: Xem Hồ sơ Sắc diện →
+                </Link>
+                <Link
+                  to="/studio/cosmetics"
+                  className="px-6 py-3 rounded-full bg-surface-container-lowest border border-outline-variant/40 text-on-surface font-sans text-sm font-semibold hover:bg-surface-container"
+                >
+                  Bước 3: Gợi ý Mỹ phẩm →
+                </Link>
+              </div>
               <RecommendationList seasonId={activeSeason.id} limit={3} />
             </motion.div>
           )}

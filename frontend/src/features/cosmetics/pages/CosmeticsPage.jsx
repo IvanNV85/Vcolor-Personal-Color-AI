@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { MainLayout } from '../../../components/layout';
 import { Modal, Toast } from '../../../components/ui';
 import { useLocalStorage } from '../../../hooks/useLocalStorage';
@@ -12,7 +13,7 @@ import { FilterBar } from '../components/FilterBar';
 import { ProductGrid } from '../components/ProductGrid';
 
 export function CosmeticsPage() {
-  const { profile } = useAuth();
+  const { isAuthenticated, profile } = useAuth();
   const activeSeason = SEASONS_DATA[profile?.seasonId] || SEASONS_DATA['soft-autumn'];
 
   const [brand, setBrand] = useState('all');
@@ -50,6 +51,10 @@ export function CosmeticsPage() {
   const savedIds = useMemo(() => savedProducts.map((p) => p.id), [savedProducts]);
 
   const handleToggleSave = (product) => {
+    if (!isAuthenticated) {
+      setToastMsg('Vui lòng đăng nhập để lưu sản phẩm vào Hồ sơ Sắc diện.');
+      return;
+    }
     const exists = savedIds.includes(product.id);
     if (exists) {
       setSavedProducts((prev) => prev.filter((p) => p.id !== product.id));
@@ -59,6 +64,8 @@ export function CosmeticsPage() {
       setToastMsg(`Đã lưu ${product.name} vào Hồ sơ Sắc diện`);
     }
   };
+
+  const visibleProducts = isAuthenticated ? filteredProducts : filteredProducts.slice(0, 3);
 
   return (
     <MainLayout mainClassName="pt-28 pb-space-xl px-margin-mobile md:px-margin">
@@ -89,11 +96,29 @@ export function CosmeticsPage() {
         />
 
         <ProductGrid
-          products={filteredProducts}
+          products={visibleProducts}
           savedIds={savedIds}
           onToggleSave={handleToggleSave}
           onSelectProduct={setSelectedProduct}
         />
+
+        {!isAuthenticated && filteredProducts.length > 3 && (
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-surface-container-low via-surface to-primary-fixed/35 border border-primary/25 text-center flex flex-col items-center gap-3">
+            <span className="material-symbols-outlined text-primary text-[32px]">lock_open</span>
+            <h2 className="font-headline-sm text-xl text-on-surface font-semibold">
+              Mở khóa trọn bộ {filteredProducts.length} mỹ phẩm chuẩn tone
+            </h2>
+            <p className="font-body-md text-sm text-on-surface-variant max-w-lg">
+              Bạn đang xem 3 gợi ý mẫu của gói dùng thử. Đăng nhập miễn phí để xem toàn bộ danh mục son, phấn và lưu sản phẩm yêu thích.
+            </p>
+            <Link
+              to="/auth?redirect=studio/cosmetics"
+              className="mt-1 px-6 py-3 rounded-full bg-primary text-on-primary font-sans text-sm font-semibold hover:bg-primary/90"
+            >
+              Đăng nhập để mở khóa trọn bộ
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* Product Detail Modal */}
