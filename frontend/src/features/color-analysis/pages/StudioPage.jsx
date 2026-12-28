@@ -127,34 +127,30 @@ export function StudioPage() {
 
   return (
     <MainLayout mainClassName="pt-28 pb-space-xl px-margin-mobile md:px-margin">
-      <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-6">
-        <div className="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface-container-high shadow-xs">
-          <span className="material-symbols-outlined text-primary text-[16px]">auto_awesome</span>
-          <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest">
-            STUDIO AI DIAGNOSTIC
-          </span>
-        </div>
-
-        <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
-          Studio Phân Tích Sắc Diện Quang Phổ AI
-        </h1>
-
-        <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">
-          Khu vực quét hình ảnh Skin Lens và chẩn đoán dải màu tự động dành cho khách hàng.
-          {!isAuthenticated ? (
-            <span className="block mt-1 font-label-sm text-xs text-primary font-semibold">
-              {guestLocked
-                ? 'Bạn đã dùng 1 lượt trải nghiệm miễn phí — Đăng nhập để quét thêm và lưu hồ sơ'
-                : 'Trải nghiệm Freemium: 1 lượt quét miễn phí không cần đăng nhập'}
+      <div className="max-w-6xl mx-auto flex flex-col gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-outline-variant/25">
+          <div>
+            <span className="font-label-sm text-[11px] uppercase tracking-widest text-primary font-semibold block mb-1">
+              Studio AI · Bước 1/3
             </span>
-          ) : (
-            tier === 'freemium' && (
-              <span className="block mt-1 font-label-sm text-xs text-primary font-semibold">
-                Gói Freemium: Còn {remaining}/{freeLimit} lượt quét hôm nay
-              </span>
-            )
-          )}
-        </p>
+            <h1 className="font-headline-lg text-3xl sm:text-4xl text-on-surface">
+              Phân Tích Sắc Diện Quang Phổ AI
+            </h1>
+          </div>
+
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant/35 shrink-0 self-start md:self-auto">
+            <span className="material-symbols-outlined text-primary text-[16px]">auto_awesome</span>
+            <span className="font-sans text-xs font-semibold text-on-surface">
+              {!isAuthenticated
+                ? guestLocked
+                  ? 'Đã dùng 1 lượt miễn phí'
+                  : 'Freemium: 1 lượt quét miễn phí'
+                : tier === 'freemium'
+                ? `Gói Freemium: Còn ${remaining}/${freeLimit} lượt hôm nay`
+                : 'Đã mở khóa không giới hạn'}
+            </span>
+          </div>
+        </div>
 
         <AnimatePresence mode="wait">
           {step === 'upload' && guestLocked && (
@@ -163,7 +159,7 @@ export function StudioPage() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              className="w-full max-w-xl p-6 sm:p-8 rounded-3xl bg-surface-container-lowest border border-primary/25 shadow-md flex flex-col items-center gap-4 text-center"
+              className="w-full max-w-xl mx-auto p-6 sm:p-8 rounded-3xl bg-surface-container-lowest border border-primary/25 shadow-md flex flex-col items-center gap-4 text-center"
             >
               <span className="material-symbols-outlined text-primary text-[36px]">lock_open</span>
               <h2 className="font-headline-sm text-xl text-on-surface font-semibold">
@@ -196,18 +192,23 @@ export function StudioPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="w-full flex flex-col gap-6"
+              className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
             >
-              <QuestionStep answers={answers} onChange={setAnswers} />
-              <StudioGuideConsent hasConsent={hasConsent} onConsentChange={setHasConsent} />
-              <SelfieUploader
-                disabled={!hasConsent}
-                onRequireConsent={() =>
-                  setToastMsg('Vui lòng tích ô đồng ý xử lý ảnh bên trên trước khi tải ảnh.')
-                }
-                onSelectImage={(dataUrl) => startScan(dataUrl, inferSeasonFromAnswers(answers))}
-                onSelectPreset={(model) => startScan(model.portraitUrl, model.id)}
-              />
+              <div className="lg:col-span-7">
+                <SelfieUploader
+                  disabled={!hasConsent}
+                  onRequireConsent={() =>
+                    setToastMsg('Vui lòng tích ô đồng ý xử lý ảnh ở cột bên phải trước khi quét.')
+                  }
+                  onSelectImage={(dataUrl) => startScan(dataUrl, inferSeasonFromAnswers(answers))}
+                  onSelectPreset={(model) => startScan(model.portraitUrl, model.id)}
+                />
+              </div>
+
+              <div className="lg:col-span-5 rounded-3xl bg-surface-container-low/80 border border-outline-variant/30 p-5 sm:p-6 flex flex-col gap-5">
+                <QuestionStep answers={answers} onChange={setAnswers} />
+                <StudioGuideConsent hasConsent={hasConsent} onConsentChange={setHasConsent} />
+              </div>
             </motion.div>
           )}
 
