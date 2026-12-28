@@ -10,7 +10,7 @@ import { MobileDrawer } from './MobileDrawer';
 const LANDING_NAV_ITEMS = [
   { id: 'introSection', label: 'Giới thiệu', icon: 'info' },
   { id: 'seasonsSection', label: '16 Sắc diện', icon: 'palette' },
-  { id: 'drapingSection', label: 'Thử vải AI', icon: 'compare' },
+  { id: 'processSection', label: 'Quy trình', icon: 'route' },
   { id: 'subscriptionSection', label: 'Bảng giá', icon: 'workspace_premium' },
   { id: 'faqSection', label: 'Hỏi đáp', icon: 'help' },
 ];
@@ -152,7 +152,7 @@ export function Header() {
             ) : (
               <Link
                 to={isStudio ? `/auth?redirect=${encodeURIComponent(location.pathname.slice(1))}` : '/auth'}
-                className="taste-btn h-9 inline-flex items-center justify-center gap-1.5 px-4 rounded-full border border-outline-variant/40 bg-surface-container-lowest text-on-surface font-sans text-xs font-semibold shadow-xs hover:bg-surface-container transition-all duration-300"
+                className="taste-btn hidden sm:inline-flex h-9 items-center justify-center gap-1.5 px-4 rounded-full border border-outline-variant/40 bg-surface-container-lowest text-on-surface font-sans text-xs font-semibold shadow-xs hover:bg-surface-container transition-all duration-300"
               >
                 <span className="material-symbols-outlined text-[16px]">login</span>
                 <span>Đăng nhập</span>
