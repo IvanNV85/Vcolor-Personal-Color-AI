@@ -14,21 +14,26 @@ export function AuthPage() {
   const navigate = useNavigate();
 
   const initialMode = searchParams.get('mode') === 'register' ? 'register' : 'login';
-  const cleanRedirect = (searchParams.get('redirect') || '').replace('.html', '');
-  const safeRedirect = ['dossier', 'cosmetics', 'studio'].includes(cleanRedirect)
-    ? `/${cleanRedirect}`
-    : null;
+  const rawRedirect = (searchParams.get('redirect') || '').replace('.html', '').replace(/^\/+/, '');
+  const redirectMap = {
+    studio: '/studio',
+    'studio/dossier': '/studio/dossier',
+    'studio/cosmetics': '/studio/cosmetics',
+    dossier: '/studio/dossier',
+    cosmetics: '/studio/cosmetics',
+  };
+  const safeRedirect = redirectMap[rawRedirect] || null;
 
   const [mode, setMode] = useState(initialMode);
   const [isLoading, setIsLoading] = useState(false);
   const [feedback, setFeedback] = useState(() => {
     if (!safeRedirect) return null;
     const labels = {
-      '/dossier': 'Hồ sơ Sắc diện',
-      '/cosmetics': 'Trợ lý Mỹ phẩm',
+      '/studio/dossier': 'Hồ sơ Sắc diện',
+      '/studio/cosmetics': 'Trợ lý Mỹ phẩm',
       '/studio': 'Studio AI',
     };
-    return { type: 'info', message: `Vui lòng đăng nhập hoặc đăng ký để xem ${labels[safeRedirect]}.` };
+    return { type: 'info', message: `Vui lòng đăng nhập hoặc đăng ký để tiếp tục với ${labels[safeRedirect]}.` };
   });
 
   const switchMode = (nextMode) => {
