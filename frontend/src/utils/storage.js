@@ -1,5 +1,5 @@
 export const STORAGE_KEYS = {
-  ACCOUNTS: 'vibeColor_accounts',
+  ACCESS_TOKEN: 'vcolor_accessToken',
   SESSION: 'vibeColor_authUser',
   PROFILE: 'vibeColor_userProfile',
   HISTORY: 'vibeColor_analysisHistory',
@@ -8,6 +8,39 @@ export const STORAGE_KEYS = {
   SUBSCRIPTION: 'vibeColor_subscription',
   SURVEY: 'vibeColor_surveyFeedback',
 };
+
+export function getAuthToken() {
+  try {
+    return (
+      localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN) ||
+      sessionStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN) ||
+      null
+    );
+  } catch {
+    return null;
+  }
+}
+
+export function setAuthToken(token, rememberMe = true) {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+    sessionStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+    if (!token) return;
+    const target = rememberMe ? localStorage : sessionStorage;
+    target.setItem(STORAGE_KEYS.ACCESS_TOKEN, token);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearAuthToken() {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+    sessionStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 export function readStorage(key, fallback = null) {
   try {

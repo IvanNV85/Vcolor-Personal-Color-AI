@@ -1,12 +1,5 @@
 import { Link } from 'react-router-dom';
 
-const SEASON_DOTS = [
-  { label: 'Xuân', color: '#F8B195' },
-  { label: 'Hạ', color: '#DDA7A5' },
-  { label: 'Thu', color: '#B85B35' },
-  { label: 'Đông', color: '#880E25' },
-];
-
 const EXPLORE_LINKS = [
   { label: 'Studio AI', to: '/studio' },
   { label: 'Trợ lý Mỹ phẩm', to: '/cosmetics' },
@@ -46,21 +39,6 @@ export function Footer() {
             <p className="font-body-sm text-sm text-on-surface-variant leading-relaxed max-w-xs">
               Tìm đúng tone da, chọn đúng màu son và mỹ phẩm hợp gu chỉ trong 30 giây.
             </p>
-
-            <div className="flex items-center gap-2 pt-1">
-              {SEASON_DOTS.map((dot) => (
-                <span
-                  key={dot.label}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant/25 text-[11px] font-label-sm text-on-surface-variant"
-                >
-                  <span
-                    className="w-2.5 h-2.5 rounded-full border border-black/10"
-                    style={{ backgroundColor: dot.color }}
-                  />
-                  <span>{dot.label}</span>
-                </span>
-              ))}
-            </div>
           </div>
 
           <div className="lg:col-span-3 flex flex-col gap-3">
@@ -111,7 +89,7 @@ export function Footer() {
         </div>
 
         <div className="pt-6 border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-4 font-body-sm text-xs text-outline">
-          <span>© 2026 V-color — Personal Color AI.</span>
+          <span>© 2026 V-color — Dự án khởi nghiệp EXE201 nhóm Thủy Tiên và những người bạn, Đại học FPT Hà Nội.</span>
           <div className="flex items-center gap-5">
             <a href="https://www.tiktok.com" target="_blank" rel="noreferrer" className="hover:text-on-surface transition-colors">
               TikTok

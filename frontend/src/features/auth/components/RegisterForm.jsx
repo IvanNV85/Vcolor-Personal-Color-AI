@@ -17,9 +17,16 @@ export function RegisterForm({ onSubmit, isLoading = false }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const nextErrors = {};
-    if (name.trim().length < 2) nextErrors.name = 'Nhập họ và tên (ít nhất 2 ký tự).';
-    if (!email.trim() || !email.includes('@')) nextErrors.email = 'Email chưa đúng định dạng.';
-    if (password.length < 6) nextErrors.password = 'Mật khẩu tối thiểu 6 ký tự.';
+    const trimmedName = name.trim();
+    if (trimmedName.length < 2 || trimmedName.length > 120) {
+      nextErrors.name = 'Họ và tên phải từ 2 đến 120 ký tự.';
+    }
+    if (!email.trim() || !email.includes('@') || email.trim().length > 255) {
+      nextErrors.email = 'Email chưa đúng định dạng hoặc vượt quá 255 ký tự.';
+    }
+    if (password.length < 6 || password.length > 100) {
+      nextErrors.password = 'Mật khẩu phải từ 6 đến 100 ký tự.';
+    }
     if (password !== confirmPassword) nextErrors.confirmPassword = 'Mật khẩu nhập lại không khớp.';
     if (!agreeTerms) nextErrors.agreeTerms = 'Bạn cần đồng ý Điều khoản dịch vụ.';
 
