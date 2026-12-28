@@ -23,7 +23,7 @@ const STUDIO_NAV_ITEMS = [
 
 export function Header() {
   const { isAuthenticated, user, profile, logout } = useAuth();
-  const { stopScroll, startScroll } = useSmoothScroll();
+  const { stopScroll, startScroll, scrollTo } = useSmoothScroll();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('introSection');
   const location = useLocation();
@@ -48,7 +48,9 @@ export function Header() {
       return;
     }
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) {
+      scrollTo(el, { offset: -80, duration: 1.0 });
+    }
   };
 
   const handleLogout = () => {
@@ -96,7 +98,7 @@ export function Header() {
                       {isActive && (
                         <motion.span
                           layoutId="headerActivePill"
-                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 38, mass: 0.8 }}
                           className="absolute inset-0 rounded-full bg-secondary-container shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)] -z-10"
                         />
                       )}
@@ -120,7 +122,7 @@ export function Header() {
                       {isActive && (
                         <motion.span
                           layoutId="headerActivePill"
-                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 38, mass: 0.8 }}
                           className="absolute inset-0 rounded-full bg-secondary-container shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)] -z-10"
                         />
                       )}

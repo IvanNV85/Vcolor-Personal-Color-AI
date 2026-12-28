@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useState } from 'react';
 import { MainLayout } from '../../../components/layout';
 import { Reveal, Toast } from '../../../components/ui';
 import { PricingSection } from '../../subscription';
@@ -14,16 +13,6 @@ import { DiagnosticQuizModal } from '../components/DiagnosticQuizModal';
 export function LandingPage() {
   const [quizOpen, setQuizOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (!hash) return;
-    const id = hash.slice(1);
-    const timer = setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
-    return () => clearTimeout(timer);
-  }, [hash]);
 
   return (
     <MainLayout>
