@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { PRESET_MODELS } from '../data/seasonsData';
+import { CameraCaptureModal } from './CameraCaptureModal';
 
 export function SelfieUploader({
   onSelectImage,
@@ -9,6 +10,7 @@ export function SelfieUploader({
 }) {
   const fileInputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
 
   const handleFile = (file) => {
     if (disabled) {
@@ -103,7 +105,11 @@ export function SelfieUploader({
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              openPicker();
+              if (disabled) {
+                onRequireConsent?.();
+                return;
+              }
+              setCameraOpen(true);
             }}
             className="px-5 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-sans text-xs font-semibold transition-colors border border-outline-variant/35 inline-flex items-center gap-1.5"
           >
@@ -151,6 +157,13 @@ export function SelfieUploader({
           ))}
         </div>
       </div>
+
+      <CameraCaptureModal
+        isOpen={cameraOpen}
+        onClose={() => setCameraOpen(false)}
+        onCapture={(dataUrl) => onSelectImage?.(dataUrl, 'camera-selfie.jpg')}
+        onFallbackUpload={openPicker}
+      />
     </div>
   );
 }
