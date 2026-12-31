@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MainLayout } from '../../../components/layout';
 import { useAuth } from '../context/AuthContext';
 import { AuthShowcase } from '../components/AuthShowcase';
 import { LoginForm } from '../components/LoginForm';
@@ -82,7 +81,27 @@ export function AuthPage() {
       : 'bg-surface-container text-on-surface border-outline-variant/40';
 
   return (
-    <MainLayout mainClassName="flex items-center justify-center relative py-6 px-margin-mobile md:px-margin">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center relative py-6 px-margin-mobile md:px-margin">
+      <div className="max-w-5xl w-full mx-auto mb-4 flex items-center justify-between gap-4">
+        <Link to="/" className="inline-flex items-center gap-2.5 group">
+          <img
+            src="/assets/icons/vcolor-logo.svg"
+            alt="V-color Logo"
+            className="h-7 w-auto object-contain transition-transform group-hover:scale-105 duration-300"
+          />
+          <span className="font-headline-sm text-lg text-primary font-semibold tracking-wide">
+            V-color
+          </span>
+        </Link>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/35 font-sans text-xs font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+        >
+          <span className="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>Về trang chủ</span>
+        </Link>
+      </div>
+
       <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <AuthShowcase />
 
@@ -148,7 +167,7 @@ export function AuthPage() {
                 Đang đăng nhập: {user?.name || user?.email}
               </span>
               <div className="flex items-center gap-2 shrink-0">
-                <Link to="/dossier" className="font-label-sm text-[11px] text-primary font-bold underline">Vào Hồ sơ</Link>
+                <Link to="/studio/dossier" className="font-label-sm text-[11px] text-primary font-bold underline">Vào Hồ sơ</Link>
                 <button
                   type="button"
                   onClick={() => {
@@ -164,6 +183,6 @@ export function AuthPage() {
           )}
         </div>
       </div>
-    </MainLayout>
+    </div>
   );
 }

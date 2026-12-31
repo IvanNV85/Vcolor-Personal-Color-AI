@@ -30,21 +30,30 @@ function AppRoutes() {
   );
 }
 
+function AppShell() {
+  const location = useLocation();
+  const isAuthPage = location.pathname === '/auth';
+
+  return (
+    <SmoothScrollProvider>
+      <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+        <SnowfallOverlay />
+        {!isAuthPage && <Header />}
+        <main className="w-full flex-1 bg-surface overflow-x-hidden">
+          <AppRoutes />
+        </main>
+        {!isAuthPage && <Footer />}
+      </div>
+    </SmoothScrollProvider>
+  );
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AuthProvider>
         <BrowserRouter>
-          <SmoothScrollProvider>
-            <div className="min-h-screen flex flex-col bg-surface text-on-surface">
-              <SnowfallOverlay />
-              <Header />
-              <main className="w-full flex-1 bg-surface overflow-x-hidden">
-                <AppRoutes />
-              </main>
-              <Footer />
-            </div>
-          </SmoothScrollProvider>
+          <AppShell />
         </BrowserRouter>
       </AuthProvider>
     </MotionConfig>
