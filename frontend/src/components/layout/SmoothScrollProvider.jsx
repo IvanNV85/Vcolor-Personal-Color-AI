@@ -65,7 +65,9 @@ export function SmoothScrollProvider({ children }) {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, options);
     } else if (typeof target === 'number') {
-      window.scrollTo({ top: target });
+      window.scrollTo({ top: target, behavior: 'smooth' });
+    } else if (target instanceof Element) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
 

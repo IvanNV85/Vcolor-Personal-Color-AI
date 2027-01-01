@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MainLayout } from '../../../components/layout';
 import { useAuth } from '../context/AuthContext';
 import { AuthShowcase } from '../components/AuthShowcase';
 import { LoginForm } from '../components/LoginForm';
@@ -14,21 +13,26 @@ export function AuthPage() {
   const navigate = useNavigate();
 
   const initialMode = searchParams.get('mode') === 'register' ? 'register' : 'login';
-  const cleanRedirect = (searchParams.get('redirect') || '').replace('.html', '');
-  const safeRedirect = ['dossier', 'cosmetics', 'studio'].includes(cleanRedirect)
-    ? `/${cleanRedirect}`
-    : null;
+  const rawRedirect = (searchParams.get('redirect') || '').replace('.html', '').replace(/^\/+/, '');
+  const redirectMap = {
+    studio: '/studio',
+    'studio/dossier': '/studio/dossier',
+    'studio/cosmetics': '/studio/cosmetics',
+    dossier: '/studio/dossier',
+    cosmetics: '/studio/cosmetics',
+  };
+  const safeRedirect = redirectMap[rawRedirect] || null;
 
   const [mode, setMode] = useState(initialMode);
   const [isLoading, setIsLoading] = useState(false);
   const [feedback, setFeedback] = useState(() => {
     if (!safeRedirect) return null;
     const labels = {
-      '/dossier': 'Hồ sơ Sắc diện',
-      '/cosmetics': 'Trợ lý Mỹ phẩm',
+      '/studio/dossier': 'Hồ sơ Sắc diện',
+      '/studio/cosmetics': 'Trợ lý Mỹ phẩm',
       '/studio': 'Studio AI',
     };
-    return { type: 'info', message: `Vui lòng đăng nhập hoặc đăng ký để xem ${labels[safeRedirect]}.` };
+    return { type: 'info', message: `Vui lòng đăng nhập hoặc đăng ký để tiếp tục với ${labels[safeRedirect]}.` };
   });
 
   const switchMode = (nextMode) => {
@@ -77,13 +81,23 @@ export function AuthPage() {
       : 'bg-surface-container text-on-surface border-outline-variant/40';
 
   return (
-    <MainLayout mainClassName="flex items-center justify-center relative py-6 px-margin-mobile md:px-margin">
-      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <div className="min-h-screen w-full flex flex-col items-center justify-start relative pt-3 sm:pt-5 pb-5 px-margin-mobile md:px-margin">
+      <div className="max-w-5xl w-full mx-auto mb-2.5 flex items-center justify-start">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/35 font-sans text-xs font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+        >
+          <span className="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>Về trang chủ</span>
+        </Link>
+      </div>
+
+      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <AuthShowcase />
 
-        <div className="lg:col-span-7 bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-xl p-5 sm:p-7 flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/30 mb-5" role="tablist">
+            <div className="flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/30 mb-3.5" role="tablist">
               {[
                 { id: 'login', label: 'Đăng Nhập' },
                 { id: 'register', label: 'Đăng Ký Tài Khoản' },
@@ -143,7 +157,7 @@ export function AuthPage() {
                 Đang đăng nhập: {user?.name || user?.email}
               </span>
               <div className="flex items-center gap-2 shrink-0">
-                <Link to="/dossier" className="font-label-sm text-[11px] text-primary font-bold underline">Vào Hồ sơ</Link>
+                <Link to="/studio/dossier" className="font-label-sm text-[11px] text-primary font-bold underline">Vào Hồ sơ</Link>
                 <button
                   type="button"
                   onClick={() => {
@@ -159,6 +173,6 @@ export function AuthPage() {
           )}
         </div>
       </div>
-    </MainLayout>
+    </div>
   );
 }

@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   AFFILIATE_CLICKS: 'vibeColor_affiliateClicks',
   SUBSCRIPTION: 'vibeColor_subscription',
   SURVEY: 'vibeColor_surveyFeedback',
+  GUEST_TRIAL: 'vcolor_guestTrial',
 };
 
 export function getAuthToken() {

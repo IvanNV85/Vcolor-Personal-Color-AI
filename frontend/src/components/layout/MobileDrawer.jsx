@@ -4,7 +4,10 @@ import { AnimatePresence, motion } from 'framer-motion';
 export function MobileDrawer({
   isOpen,
   onClose,
-  navItems,
+  isStudio,
+  studioItems,
+  landingItems,
+  onScrollSection,
   isAuthenticated,
   user,
   profile,
@@ -46,27 +49,61 @@ export function MobileDrawer({
             </div>
 
             <nav className="flex-1 p-5 flex flex-col gap-2 overflow-y-auto">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 rounded-xl font-label-md text-sm transition-colors ${
-                      isActive
-                        ? 'bg-secondary-container text-on-secondary-container font-semibold'
-                        : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
-                    }`
-                  }
-                >
-                  <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
-                  <span className="flex-1">{item.label}</span>
-                  {item.protected && !isAuthenticated && (
-                    <span className="material-symbols-outlined text-[15px] opacity-60">lock</span>
-                  )}
-                </NavLink>
-              ))}
+              {isStudio ? (
+                <>
+                  {studioItems.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      onClick={onClose}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 px-4 py-3 rounded-xl font-label-md text-sm transition-colors ${
+                          isActive
+                            ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                            : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
+                        }`
+                      }
+                    >
+                      <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                      <span className="flex-1">{item.label}</span>
+                    </NavLink>
+                  ))}
+                  <Link
+                    to="/"
+                    onClick={onClose}
+                    className="mt-2 flex items-center gap-3 px-4 py-3 rounded-xl font-label-md text-sm text-on-surface-variant hover:bg-surface-container-low"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+                    <span>Về trang giới thiệu</span>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  {landingItems.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onScrollSection(item.id);
+                      }}
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl font-label-md text-sm text-left text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                      <span className="flex-1">{item.label}</span>
+                    </button>
+                  ))}
+                  <Link
+                    to="/studio"
+                    onClick={onClose}
+                    className="mt-2 flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-primary text-on-primary font-label-md text-xs uppercase tracking-wider font-semibold"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">auto_fix_high</span>
+                    <span>Trải nghiệm Studio AI</span>
+                  </Link>
+                </>
+              )}
             </nav>
 
             <div className="p-5 border-t border-outline-variant/20 bg-surface-container-low/50">

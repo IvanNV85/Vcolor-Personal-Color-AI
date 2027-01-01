@@ -5,7 +5,7 @@ import { PricingSection } from '../../subscription';
 import { HeroSection } from '../components/HeroSection';
 import { PersonalColorIntro } from '../components/PersonalColorIntro';
 import { HowItWorks } from '../components/HowItWorks';
-import { DrapingShowcase } from '../components/DrapingShowcase';
+import { AnalysisProcessSection } from '../components/AnalysisProcessSection';
 import { FaqSection } from '../components/FaqSection';
 import { FinalCtaSection } from '../components/FinalCtaSection';
 import { DiagnosticQuizModal } from '../components/DiagnosticQuizModal';
@@ -24,7 +24,7 @@ export function LandingPage() {
         <HowItWorks />
       </Reveal>
       <Reveal delay={0.05}>
-        <DrapingShowcase />
+        <AnalysisProcessSection />
       </Reveal>
       <Reveal delay={0.05}>
         <PricingSection

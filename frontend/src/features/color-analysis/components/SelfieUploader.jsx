@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { PRESET_MODELS } from '../data/seasonsData';
+import { CameraCaptureModal } from './CameraCaptureModal';
 
 export function SelfieUploader({
   onSelectImage,
@@ -9,6 +10,7 @@ export function SelfieUploader({
 }) {
   const fileInputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
 
   const handleFile = (file) => {
     if (disabled) {
@@ -32,8 +34,7 @@ export function SelfieUploader({
   };
 
   return (
-    <div className="w-full flex flex-col gap-space-lg">
-      {/* Dashed Dropzone Box */}
+    <div className="w-full flex flex-col gap-4">
       <div
         onClick={openPicker}
         onDragOver={(e) => {
@@ -44,17 +45,23 @@ export function SelfieUploader({
         onDrop={(e) => {
           e.preventDefault();
           setIsDragging(false);
-          const file = e.dataTransfer.files?.[0];
-          handleFile(file);
+          handleFile(e.dataTransfer.files?.[0]);
         }}
-        className={`group relative p-space-xl md:p-12 rounded-3xl bg-surface-container-lowest border-2 border-dashed transition-all duration-300 flex flex-col items-center justify-center gap-space-md shadow-md cursor-pointer hover:shadow-xl ${
+        className={`group relative py-9 px-6 sm:px-10 rounded-3xl bg-surface-container-lowest border transition-all duration-300 flex flex-col items-center justify-center gap-4 text-center shadow-sm cursor-pointer hover:shadow-md ${
           disabled
-            ? 'border-outline-variant/40 opacity-75'
+            ? 'border-outline-variant/40'
             : isDragging
-            ? 'border-primary bg-primary-fixed/20'
-            : 'border-outline-variant/60 hover:border-primary'
+            ? 'border-primary bg-primary-fixed/15'
+            : 'border-primary/30 hover:border-primary'
         }`}
       >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-4">
+          <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary/45 rounded-tl-sm" />
+          <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary/45 rounded-tr-sm" />
+          <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary/45 rounded-bl-sm" />
+          <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary/45 rounded-br-sm" />
+        </div>
+
         <input
           ref={fileInputRef}
           type="file"
@@ -63,73 +70,72 @@ export function SelfieUploader({
           onChange={(e) => handleFile(e.target.files?.[0])}
         />
 
-        <div className="w-20 h-20 rounded-full bg-primary-fixed/80 flex items-center justify-center text-on-primary-fixed shadow-inner group-hover:scale-110 transition-transform duration-300">
-          <span className="material-symbols-outlined text-4xl">add_a_photo</span>
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/30 font-label-sm text-[10px] uppercase tracking-widest text-on-surface-variant">
+          <span className={`w-1.5 h-1.5 rounded-full ${disabled ? 'bg-outline' : 'bg-primary'}`} />
+          {disabled ? 'Tích xác nhận bên phải để mở khóa' : 'Skin Lens sẵn sàng quét'}
+        </span>
+
+        <div className="w-16 h-16 rounded-full bg-primary-fixed/75 flex items-center justify-center text-on-primary-fixed group-hover:scale-105 transition-transform duration-300">
+          <span className="material-symbols-outlined text-3xl">add_a_photo</span>
         </div>
 
-        <div className="flex flex-col items-center max-w-md">
-          <span className="font-headline-sm text-headline-sm text-on-surface mb-1 font-semibold">
-            Tải ảnh chân dung tự nhiên hoặc chụp trực tiếp
+        <div className="flex flex-col items-center max-w-sm">
+          <span className="font-headline-sm text-lg text-on-surface font-semibold">
+            Kéo thả hoặc chọn ảnh selfie
           </span>
-          <span className="font-body-sm text-body-sm text-on-surface-variant">
-            Hỗ trợ JPG, PNG định dạng chất lượng cao (không dùng filter làm đẹp)
+          <span className="font-body-sm text-xs text-on-surface-variant mt-0.5">
+            Hỗ trợ JPG, PNG rõ nét dưới ánh sáng tự nhiên
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-space-sm mt-space-xs">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               openPicker();
             }}
-            className="px-space-xl py-space-sm rounded-full bg-primary text-on-primary font-label-md text-label-md uppercase tracking-wider hover:bg-primary/90 transition-all shadow-md flex items-center gap-2"
+            className="px-6 py-2.5 rounded-full bg-primary text-on-primary font-sans text-xs font-semibold hover:bg-primary/90 transition-colors shadow-sm inline-flex items-center gap-1.5"
           >
-            <span className="material-symbols-outlined text-[18px]">upload_file</span>
-            <span>CHỌN ẢNH TỪ MÁY</span>
+            <span className="material-symbols-outlined text-[17px]">upload_file</span>
+            <span>Chọn ảnh từ máy</span>
           </button>
 
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              openPicker();
+              if (disabled) {
+                onRequireConsent?.();
+                return;
+              }
+              setCameraOpen(true);
             }}
-            className="px-space-lg py-space-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors border border-outline-variant/30 flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-sans text-xs font-semibold transition-colors border border-outline-variant/35 inline-flex items-center gap-1.5"
           >
-            <span className="material-symbols-outlined text-[18px]">photo_camera</span>
-            <span>Chụp Từ Camera</span>
+            <span className="material-symbols-outlined text-[17px]">photo_camera</span>
+            <span>Chụp camera</span>
           </button>
-        </div>
-
-        <div className="text-[12px] font-body-sm text-outline mt-2">
-          Kéo và thả file ảnh chân dung vào đây để bắt đầu phân tích tức thì
         </div>
       </div>
 
-      {/* Preset Portraits Selector */}
-      <div className="w-full flex flex-col items-start p-space-md rounded-2xl bg-surface-container-low border border-outline-variant/30">
-        <div className="flex items-center justify-between w-full mb-space-sm">
-          <div className="flex items-center gap-space-xs">
-            <span className="material-symbols-outlined text-primary text-[18px]">palette</span>
-            <span className="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">
-              Hoặc chọn chân dung mẫu chuẩn Studio:
-            </span>
-          </div>
-          <span className="font-label-sm text-[11px] text-outline">Bấm để quét ngay</span>
+      <div className="w-full p-4 rounded-2xl bg-surface-container-low/75 border border-outline-variant/30">
+        <div className="flex items-center justify-between mb-3">
+          <span className="font-label-md text-xs text-on-surface font-semibold uppercase tracking-wider">
+            Hoặc thử nhanh với người mẫu chuẩn Studio
+          </span>
+          <span className="font-body-sm text-[11px] text-outline">Bấm để quét ngay</span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-space-sm w-full">
-          {PRESET_MODELS.map((model, idx) => (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {PRESET_MODELS.map((model) => (
             <button
               key={model.id}
               type="button"
               onClick={() => (disabled ? onRequireConsent?.() : onSelectPreset?.(model))}
-              className={`group p-space-xs rounded-xl bg-surface-container-lowest ${
-                idx === 0 ? 'border-2 border-primary' : 'border border-outline-variant/30'
-              } hover:border-primary hover:shadow-md transition-all flex flex-col items-center text-center cursor-pointer`}
+              className="group p-2 rounded-xl bg-surface-container-lowest border border-outline-variant/30 hover:border-primary/60 hover:shadow-sm transition-all flex flex-col items-center text-center cursor-pointer"
             >
-              <div className="w-full aspect-[4/5] rounded-lg overflow-hidden bg-surface-container mb-2 relative">
+              <div className="w-full aspect-[4/4] rounded-lg overflow-hidden bg-surface-container mb-1.5 relative">
                 <img
                   src={model.portraitUrl}
                   alt={model.name}
@@ -141,14 +147,23 @@ export function SelfieUploader({
                   </span>
                 )}
               </div>
-              <span className="font-label-md text-[13px] text-on-surface font-semibold leading-tight">
+              <span className="font-sans text-xs text-on-surface font-semibold leading-tight truncate w-full">
                 {model.name}
               </span>
-              <span className="font-label-sm text-[11px] text-primary">{model.subSeason}</span>
+              <span className="font-sans text-[11px] text-primary truncate w-full">
+                {model.subSeason}
+              </span>
             </button>
           ))}
         </div>
       </div>
+
+      <CameraCaptureModal
+        isOpen={cameraOpen}
+        onClose={() => setCameraOpen(false)}
+        onCapture={(dataUrl) => onSelectImage?.(dataUrl, 'camera-selfie.jpg')}
+        onFallbackUpload={openPicker}
+      />
     </div>
   );
 }

@@ -23,7 +23,7 @@ export function DrapingShowcase() {
   };
 
   return (
-    <section className="w-full px-6 lg:px-12 py-20">
+    <section id="drapingSection" className="w-full px-6 lg:px-12 py-20 scroll-mt-24">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-5 flex flex-col gap-4">
           <span className="font-label-sm text-[11px] uppercase tracking-widest text-primary font-semibold">

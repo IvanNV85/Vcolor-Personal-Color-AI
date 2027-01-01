@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { SeasonBadge } from '../../color-analysis';
 
 export function SeasonDetailCard({ season }) {
   if (!season) return null;
@@ -9,78 +8,43 @@ export function SeasonDetailCard({ season }) {
     <AnimatePresence mode="wait">
       <motion.div
         key={season.id}
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-3xl bg-surface-container-lowest border border-outline-variant/30 shadow-lg p-6 sm:p-7 flex flex-col gap-5"
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className="rounded-3xl bg-surface-container-lowest border border-outline-variant/30 shadow-sm p-5 sm:p-6 flex flex-col gap-3.5"
       >
-        <div className="flex flex-wrap items-center gap-2">
-          <SeasonBadge season={season} />
-          <span className="px-3 py-1 rounded-full bg-surface-container text-xs font-label-sm text-on-surface-variant">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-headline-md text-xl text-on-surface font-semibold">
+            {season.name}
+          </h3>
+          <span className="px-3 py-1 rounded-full bg-surface-container text-[11px] font-sans font-medium text-on-surface-variant">
             {season.temperature}
           </span>
         </div>
 
-        <div>
-          <h3 className="font-headline-md text-2xl text-on-surface font-semibold mb-1.5">
-            {season.name}
-          </h3>
-          <p className="font-body-sm text-sm text-on-surface-variant leading-relaxed">
-            {season.description}
-          </p>
-        </div>
+        <p className="font-body-sm text-sm text-on-surface-variant leading-relaxed line-clamp-2">
+          {season.description}
+        </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-body-sm">
-          <div className="p-3 rounded-xl bg-surface-container-low">
-            <span className="text-outline block">Skin Tone &amp; Tương phản</span>
-            <strong className="text-on-surface">
-              {season.value} · {season.chroma}
-            </strong>
-          </div>
-          <div className="p-3 rounded-xl bg-surface-container-low">
-            <span className="text-outline block">Trang sức hợp nhất</span>
-            <strong className="text-on-surface">{season.bestMetal}</strong>
-          </div>
-        </div>
-
-        <div>
-          <span className="font-label-sm text-[11px] uppercase tracking-wider text-primary font-semibold block mb-2">
-            5 Màu Sắc Tôn Da Nhất
-          </span>
-          <div className="flex flex-wrap gap-2">
+        <div className="pt-2 border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5" aria-label="5 màu đại diện">
             {season.bestColors.map((c) => (
-              <div
+              <span
                 key={c.hex}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/30"
-              >
-                <span
-                  className="w-3.5 h-3.5 rounded-full border border-black/10"
-                  style={{ backgroundColor: c.hex }}
-                />
-                <span className="font-body-sm text-xs text-on-surface">{c.name}</span>
-              </div>
+                title={c.name}
+                className="w-6 h-6 rounded-full border border-black/10 shadow-2xs"
+                style={{ backgroundColor: c.hex }}
+              />
             ))}
           </div>
-        </div>
 
-        <div className="p-3.5 rounded-2xl bg-primary-fixed/30 border border-primary/25 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span className="font-label-sm text-[10px] uppercase tracking-wider text-primary font-bold block">
-              Gợi ý mỹ phẩm
-            </span>
-            <p className="font-headline-sm text-sm font-semibold text-on-surface">
-              {season.recommendedProduct.name}
-            </p>
-            <p className="font-body-sm text-xs text-on-surface-variant">
-              {season.recommendedProduct.category} · Khớp {season.recommendedProduct.matchRate}
-            </p>
-          </div>
           <Link
             to="/studio"
-            className="taste-btn px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-xs uppercase tracking-wider font-semibold shrink-0"
+            className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-primary hover:underline"
           >
-            Thử ngay
+            <span>Phân tích màu của bạn</span>
+            <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
           </Link>
         </div>
       </motion.div>
