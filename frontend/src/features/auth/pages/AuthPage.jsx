@@ -81,18 +81,8 @@ export function AuthPage() {
       : 'bg-surface-container text-on-surface border-outline-variant/40';
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center relative py-6 px-margin-mobile md:px-margin">
-      <div className="max-w-5xl w-full mx-auto mb-4 flex items-center justify-between gap-4">
-        <Link to="/" className="inline-flex items-center gap-2.5 group">
-          <img
-            src="/assets/icons/vcolor-logo.svg"
-            alt="V-color Logo"
-            className="h-7 w-auto object-contain transition-transform group-hover:scale-105 duration-300"
-          />
-          <span className="font-headline-sm text-lg text-primary font-semibold tracking-wide">
-            V-color
-          </span>
-        </Link>
+    <div className="min-h-screen w-full flex flex-col items-center justify-start relative pt-3 sm:pt-5 pb-5 px-margin-mobile md:px-margin">
+      <div className="max-w-5xl w-full mx-auto mb-2.5 flex items-center justify-start">
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-low border border-outline-variant/35 font-sans text-xs font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
@@ -102,12 +92,12 @@ export function AuthPage() {
         </Link>
       </div>
 
-      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <AuthShowcase />
 
-        <div className="lg:col-span-7 bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-xl p-5 sm:p-7 flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-surface-container-lowest rounded-3xl border border-outline-variant/30 shadow-xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/30 mb-5" role="tablist">
+            <div className="flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/30 mb-3.5" role="tablist">
               {[
                 { id: 'login', label: 'Đăng Nhập' },
                 { id: 'register', label: 'Đăng Ký Tài Khoản' },

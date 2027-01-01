@@ -10,6 +10,7 @@ export function RegisterForm({ onSubmit, isLoading = false }) {
   });
   const [agreeTerms, setAgreeTerms] = useState(true);
   const [showPass, setShowPass] = useState(false);
+  const [showConfirmPass, setShowConfirmPass] = useState(false);
   const [errors, setErrors] = useState({});
 
   const updateField = (key, value) => {
@@ -67,15 +68,18 @@ export function RegisterForm({ onSubmit, isLoading = false }) {
       type: showPass ? 'text' : 'password',
       icon: 'lock',
       placeholder: '••••••',
-      hasToggle: true,
+      isVisible: showPass,
+      onToggle: () => setShowPass((v) => !v),
     },
     {
       id: 'regConfirmPassword',
       key: 'confirmPassword',
       label: 'Nhập lại mật khẩu',
-      type: showPass ? 'text' : 'password',
+      type: showConfirmPass ? 'text' : 'password',
       icon: 'verified_user',
       placeholder: '••••••',
+      isVisible: showConfirmPass,
+      onToggle: () => setShowConfirmPass((v) => !v),
     },
   ];
 
@@ -112,22 +116,22 @@ export function RegisterForm({ onSubmit, isLoading = false }) {
                 placeholder={field.placeholder}
                 aria-invalid={Boolean(err)}
                 className={`w-full pl-9 ${
-                  field.hasToggle ? 'pr-9' : 'pr-3'
+                  field.onToggle ? 'pr-9' : 'pr-3'
                 } py-2 rounded-xl bg-surface-container-low border text-on-surface font-body-sm text-sm placeholder:text-outline/70 focus-visible:outline-none focus-visible:ring-2 transition-all ${
                   err
                     ? 'border-error focus-visible:ring-error/30'
                     : 'border-outline-variant/40 focus-visible:border-primary focus-visible:ring-primary/25'
                 }`}
               />
-              {field.hasToggle && (
+              {field.onToggle && (
                 <button
                   type="button"
-                  onClick={() => setShowPass((v) => !v)}
-                  aria-label="Hiện/ẩn mật khẩu"
+                  onClick={field.onToggle}
+                  aria-label={`Hiện/ẩn ${field.label.toLowerCase()}`}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 >
                   <span className="material-symbols-outlined text-[17px]">
-                    {showPass ? 'visibility_off' : 'visibility'}
+                    {field.isVisible ? 'visibility_off' : 'visibility'}
                   </span>
                 </button>
               )}
